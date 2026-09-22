@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nitroglycerin After Cardiac Surgery — Bedside Teaching Series</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1719; --panel:#142326; --panel2:#1b2f33; --line:#2a4448;
+  --ink:#e8eeec; --muted:#9db3b1;
+  --teal:#3fb8aa; --teal-d:#1f6f67; --oxblood:#8e2b33; --ox-l:#c9545e; --gold:#d6a84b;
+  --display:"Fraunces",Georgia,serif; --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Space Mono",ui-monospace,Menlo,monospace;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body)}
+a{color:var(--teal)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+header.hero{padding:48px 0 28px;border-bottom:1px solid var(--line)}
+.series{font-family:var(--mono);font-size:13px;color:var(--gold);margin:0 0 10px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,6vw,60px);line-height:1.02;margin:0 0 14px;letter-spacing:-.01em}
+.lede{font-size:18px;color:var(--muted);max-width:62ch;margin:0}
+.mantra-hero{margin-top:22px;font-family:var(--display);font-size:clamp(20px,3vw,28px);color:var(--teal);font-weight:600}
+.mantra-hero span{color:var(--ox-l)}
+
+nav.sessions{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.sessions .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+nav button{flex:0 0 auto;background:none;border:1px solid transparent;color:var(--muted);font:500 14px var(--body);padding:8px 12px;border-radius:6px;cursor:pointer;white-space:nowrap}
+nav button .n{font-family:var(--mono);color:var(--gold);margin-right:6px;font-size:12px}
+nav button[aria-selected="true"]{color:var(--ink);border-color:var(--teal-d);background:var(--panel)}
+
+main{padding:32px 0 64px}
+section.s{display:none}
+section.s.on{display:block}
+h2{font-family:var(--display);font-weight:600;font-size:clamp(26px,4vw,36px);line-height:1.15;margin:0 0 8px}
+h3{font-family:var(--display);font-weight:600;font-size:21px;margin:28px 0 8px}
+.sub{color:var(--muted);margin:0 0 24px;max-width:66ch}
+p,li{max-width:70ch}
+
+.prompt{border-left:3px solid var(--gold);background:var(--panel);padding:14px 18px;margin:24px 0;border-radius:0 8px 8px 0}
+.prompt b{font-family:var(--mono);font-size:12px;color:var(--gold);display:block;margin-bottom:4px;font-weight:700}
+.mantra{font-family:var(--display);font-size:20px;color:var(--teal);margin:28px 0 0;font-weight:600}
+.unit{border:1px dashed var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0;background:rgba(214,168,75,.06)}
+.badge{font-family:var(--mono);font-size:11px;padding:2px 8px;border-radius:99px;display:inline-block;margin-right:8px;vertical-align:1px}
+.b-ref{background:var(--teal-d);color:#fff}
+.b-unit{background:var(--gold);color:#1a1405}
+.b-stop{background:var(--oxblood);color:#fff}
+
+/* Dose ladder: the signature interactive */
+.ladder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+.dose-read{font-family:var(--display);font-size:64px;font-weight:800;line-height:1;color:var(--ink)}
+.dose-read small{font-family:var(--mono);font-size:14px;color:var(--muted);font-weight:400;margin-left:6px}
+input[type=range]{width:100%;accent-color:var(--teal);margin:18px 0 6px}
+.ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.bed{display:flex;flex-direction:column;gap:14px}
+.vessel{display:grid;grid-template-columns:78px 1fr;align-items:center;gap:12px}
+.vessel .lab{font-size:14px;color:var(--muted)}
+.tube{height:26px;background:var(--panel2);border-radius:99px;overflow:hidden;position:relative}
+.fill{height:100%;border-radius:99px;transition:width .35s ease}
+.fill.v{background:linear-gradient(90deg,var(--teal-d),var(--teal))}
+.fill.a{background:linear-gradient(90deg,#5d1c22,var(--ox-l))}
+.band-name{font-family:var(--display);font-size:22px;font-weight:600;margin:6px 0 4px;color:var(--gold)}
+.band-effect{margin:0 0 8px}
+.band-use{color:var(--muted);font-size:15px;margin:0}
+.caveat{font-size:13px;color:var(--muted);margin-top:14px;font-style:italic}
+@media (max-width:760px){.ladder{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+
+/* Profiles */
+.profiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:8px}
+.prof{background:var(--panel);border-radius:10px;padding:18px;border-top:4px solid var(--line)}
+.prof.go{border-top-color:var(--teal)} .prof.care{border-top-color:var(--gold)} .prof.stop{border-top-color:var(--ox-l)}
+.prof h4{font-family:var(--display);font-size:20px;margin:0 0 4px}
+.verdict{font-family:var(--mono);font-size:12px;margin:0 0 10px}
+.go .verdict{color:var(--teal)} .care .verdict{color:var(--gold)} .stop .verdict{color:var(--ox-l)}
+.prof p{font-size:15px;margin:0}
+
+/* Checklists */
+.checks{list-style:none;padding:0;margin:0}
+.checks li{padding:10px 0 10px 34px;border-bottom:1px solid var(--line);position:relative}
+.checks li::before{content:"";position:absolute;left:4px;top:14px;width:16px;height:16px;border:2px solid var(--teal);border-radius:4px}
+.checks li.x::before{border-color:var(--ox-l);background:var(--oxblood)}
+.steps{counter-reset:st;list-style:none;padding:0}
+.steps li{counter-increment:st;padding:10px 0 10px 46px;position:relative;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(st);position:absolute;left:0;top:8px;width:30px;height:30px;border-radius:50%;background:var(--teal-d);color:#fff;font:700 14px/30px var(--mono);text-align:center}
+
+.table-wrap{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:12px;color:var(--gold);font-weight:700}
+
+/* Case */
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.case{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.case h4{font-family:var(--display);font-size:22px;margin:0 0 10px}
+.vitals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.vit{background:var(--panel2);border-radius:8px;padding:8px 10px}
+.vit span{display:block;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.vit strong{font-family:var(--display);font-size:20px}
+.reveal{background:none;border:1px solid var(--teal);color:var(--teal);font:600 14px var(--body);padding:8px 14px;border-radius:6px;cursor:pointer}
+.answer{display:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.answer.on{display:block}
+
+/* Quiz */
+.q{background:var(--panel);border-radius:12px;padding:20px;margin-bottom:16px}
+.q p.stem{font-weight:500;margin:0 0 12px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;background:var(--panel2);border:1px solid var(--line);color:var(--ink);font:15px var(--body);padding:10px 14px;border-radius:8px;cursor:pointer}
+.opt.right{border-color:var(--teal);background:rgba(63,184,170,.14)}
+.opt.wrong{border-color:var(--ox-l);background:rgba(142,43,51,.25)}
+.why{display:none;margin-top:10px;color:var(--muted);font-size:15px}
+.why.on{display:block}
+.score{font-family:var(--mono);color:var(--gold)}
+
+/* Pocket card */
+.pocket{background:#f5f2e8;color:#1b1b1b;border-radius:10px;padding:22px;max-width:640px}
+.pocket h3{color:#1b1b1b;margin-top:0}
+.pocket h5{font-family:var(--mono);font-size:12px;margin:14px 0 4px;color:#6b1f26}
+.pocket ul{margin:0;padding-left:18px;font-size:14px}
+.pocket .pm{font-family:var(--display);font-weight:600;font-size:17px;color:#1f6f67;margin:14px 0 0}
+.print{margin-top:14px;background:var(--gold);color:#1a1405;border:none;font:600 14px var(--body);padding:10px 16px;border-radius:6px;cursor:pointer}
+
+.cite{font-family:var(--mono);font-size:.68em;line-height:0;margin-left:2px}
+.cite a{color:var(--gold);text-decoration:none;padding:0 1px}
+.cite a:hover{text-decoration:underline}
+.srcline{font-size:13px;color:var(--muted);margin-top:28px;padding-top:12px;border-top:1px solid var(--line)}
+.srcline a{color:var(--muted)}
+.refs{padding-left:0;list-style:none;counter-reset:none}
+.refs li{display:grid;grid-template-columns:36px 1fr;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);max-width:none}
+.refs .rn{font:700 16px var(--mono);color:var(--gold)}
+.refs .rt{font-weight:500}
+.refs .rd{color:var(--muted);font-size:14px;margin-top:2px}
+.refs .ru{font-size:13px;word-break:break-all}
+.refs li.flash{background:rgba(214,168,75,.12);transition:background .6s}
+.b-teach{background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+.why .src{display:block;font-family:var(--mono);font-size:12px;color:var(--gold);margin-top:6px}
+.pocket .ps{font-size:11px;color:#555;margin-top:10px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:13px}
+
+@media print{
+  body{background:#fff;color:#000}
+  header.hero,nav,footer,section.s:not(#s9),.print,#s9 > h2,#s9 > .sub{display:none!important}
+  #s9{display:block!important}
+  main{padding:0}
+  .pocket{max-width:none;border:1px solid #999}
+}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <p class="series">CVICU Bedside Teaching Series · Drip Room companion</p>
+  <h1>Nitroglycerin after cardiac surgery</h1>
+  <p class="lede">A preceptor-led walk through how IV nitroglycerin behaves as the dose climbs, who it helps, who it hurts, and how to titrate it to a goal instead of a number.</p>
+  <p class="mantra-hero">Preload reducer first. <span>Afterload reducer second.</span></p>
+</div></header>
+
+<nav class="sessions" aria-label="Teaching sessions"><div class="wrap" role="tablist" id="tabs"></div></nav>
+
+<main><div class="wrap">
+
+<!-- 1 -->
+<section class="s" id="s1" data-title="The dose ladder">
+  <h2>How the effect shifts as the dose climbs</h2>
+  <p class="sub">Nitroglycerin relaxes both veins and arteries, but veins go first.<sup class="cite"><a href="#ref1" data-ref="1" aria-label="Source 1">1</a>,<a href="#ref5" data-ref="5" aria-label="Source 5">5</a></sup> Slide the dose and watch the balance move.</p>
+
+  <div class="ladder">
+    <div>
+      <div class="dose-read"><span id="doseNum">10</span><small>mcg/min</small></div>
+      <input type="range" id="dose" min="0" max="200" step="5" value="10" aria-label="Nitroglycerin dose in mcg per minute">
+      <div class="ticks"><span>0</span><span>20</span><span>50</span><span>100</span><span>200</span></div>
+      <p class="caveat">Bars are a teaching picture, not measured values. There is no validated dose where nitroglycerin "turns arterial," and the FDA label doesn't name one.<sup class="cite"><a href="#ref1" data-ref="1" aria-label="Source 1">1</a></sup> The bands are a practical teaching framework built from the label's mechanism and dose-dependent effects.<sup class="cite"><a href="#ref1" data-ref="1" aria-label="Source 1">1</a>,<a href="#ref5" data-ref="5" aria-label="Source 5">5</a></sup></p>
+    </div>
+    <div class="bed">
+      <div class="vessel"><span class="lab">Veins</span><div class="tube"><div class="fill v" id="vFill"></div></div></div>
+      <div class="vessel"><span class="lab">Arteries</span><div class="tube"><div class="fill a" id="aFill"></div></div></div>
+      <p class="band-name" id="bandName"></p>
+      <p class="band-effect" id="bandEffect"></p>
+      <p class="band-use" id="bandUse"></p>
+    </div>
+  </div>
+
+  <h3>Why veins matter</h3>
+  <p>Dilating veins pools blood away from the heart. Less blood returning means lower filling pressures (LVEDP, PCWP, CVP) and less pulmonary congestion. Dilating arterioles lowers resistance (SVR), systolic pressure, and MAP.<sup class="cite"><a href="#ref1" data-ref="1" aria-label="Source 1">1</a></sup></p>
+  <p>The catch: if filling pressures are already normal or low, that same drop in venous return lowers cardiac output instead of helping it.<sup class="cite"><a href="#ref1" data-ref="1" aria-label="Source 1">1</a></sup></p>
+
+  <div class="unit"><span class="badge b-unit">Unit practice</span>At THHBD, 5–10 mcg/min is used for BIMA graft patency — a low-dose, spasm-prevention use, not a BP drip. Many of our patients arrive from the OR on it. See the <strong>Arterial grafts</strong> session.</div>
+
+  <div class="prompt"><b>Ask at the bedside</b>"Your patient's MAP is fine but the PCWP is 22. What would a low dose of nitro do here — and what number would tell you it's working?"</div>
+  <p class="mantra">Titrate to a goal, not a dose category.</p>
+  <p class="srcline">Sources for this session: <sup class="cite"><a href="#ref1" data-ref="1" aria-label="Source 1">1</a>,<a href="#ref5" data-ref="5" aria-label="Source 5">5</a></sup>. Unit-practice items reflect THHBD practice. <a href="#" class="to-sources">See all sources</a></p>
+</section>
+
+<!-- Arterial graft protocol -->
+<section class="s" id="sgraft" data-title="Arterial grafts">
+  <h2>Low-dose nitro to keep arterial grafts open</h2>
+  <p class="sub">A different job entirely. This drip isn't treating BP or congestion — it's there to keep a freshly handled arterial conduit from clamping down.</p>
+
+  <h3>Why arterial grafts spasm</h3>
+  <p>Arterial conduits — especially the radial artery, but also the internal mammary (thoracic) arteries — are muscular and reactive. After harvesting and handling, they can spasm in response to sympathetic surges, cold, catecholamines, and reperfusion.<sup class="cite"><a href="#ref3" data-ref="3" aria-label="Source 3">3</a></sup></p>
+  <p>Graft spasm cuts flow to the territory it feeds. It can show up as new ST changes, ventricular ectopy or VT/VF, a new wall-motion problem, low output, or sudden collapse.<sup class="cite"><a href="#ref3" data-ref="3" aria-label="Source 3">3</a>,<a href="#ref4" data-ref="4" aria-label="Source 4">4</a></sup></p>
+
+  <h3>What a typical protocol looks like<sup class="cite"><a href="#ref2" data-ref="2" aria-label="Source 2">2</a></sup></h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Phase</th><th>Practice example</th><th>Goal</th></tr></thead>
+    <tbody>
+      <tr><td>Harvest and OR</td><td>Some programs start 5 mcg/min before incision or harvest</td><td>Calm the radial artery during handling</td></tr>
+      <tr><td>First ~24 h post-op</td><td>Fixed 5 mcg/min if hemodynamically tolerated</td><td>Reduce early spasm risk</td></tr>
+      <tr><td>After the drip</td><td>Oral nitrate or calcium-channel blocker per surgeon or service</td><td>Continue protection through early recovery</td></tr>
+    </tbody>
+  </table></div>
+  <p><span class="badge b-ref">Reference</span>Michigan STS Quality Collaborative radial artery best-practice document: 5 mcg/min for 24 hours after RA grafting, then an oral nitrate or calcium antagonist. It's labeled consensus, not universal guidance — local orders and surgeon preference win.<sup class="cite"><a href="#ref2" data-ref="2" aria-label="Source 2">2</a></sup></p>
+  <div class="unit"><span class="badge b-unit">Unit practice</span>THHBD: 5–10 mcg/min for BIMA graft patency. Follow the CT surgery order for dose and duration.</div>
+
+  <h3>Three different reasons nitro is hanging</h3>
+  <p><span class="badge b-teach">Teaching framework</span>A way to sort the indication at handoff, drawn from the sources in this session.<sup class="cite"><a href="#ref2" data-ref="2" aria-label="Source 2">2</a>,<a href="#ref4" data-ref="4" aria-label="Source 4">4</a></sup></p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Situation</th><th>Nitro's role</th><th>What the nurse does</th></tr></thead>
+    <tbody>
+      <tr><td>Stable patient with a radial or other arterial graft</td><td>Prophylaxis</td><td>Usually fixed low dose per protocol; watch tolerance</td></tr>
+      <tr><td>Hypertension, ischemia, or high filling pressures</td><td>Treatment</td><td>Titrate to explicit MAP/SBP and hemodynamic targets</td></tr>
+      <tr><td>Suspected active graft spasm or ischemia</td><td>Rescue while the cause is found</td><td>Escalate now — a small systemic increase doesn't reliably fix graft spasm<sup class="cite"><a href="#ref4" data-ref="4" aria-label="Source 4">4</a></sup></td></tr>
+    </tbody>
+  </table></div>
+  <div class="prompt"><b>Ask at the bedside</b>"At handoff, how would you say which of these three your patient's nitro is for? Why does it change what you're allowed to do with the pump?"</div>
+
+  <h3>Fixed dose doesn't mean ignore it</h3>
+  <p>At 5 mcg/min the systemic effect is usually small — but not zero. Right after bypass, patients can still be sensitive, especially with relative hypovolemia, vasoplegia, RV dysfunction, aggressive diuresis, or other sedatives and vasodilators running.<sup class="cite"><a href="#ref1" data-ref="1" aria-label="Source 1">1</a></sup></p>
+  <ul class="checks">
+    <li>Trend arterial-line MAP continuously against the surgeon's individualized target.</li>
+    <li>Watch HR and rhythm, ST trends, CI, SVR, filling pressures, SvO₂, lactate, urine output, and peripheral perfusion.</li>
+    <li>Be extra cautious with low filling pressures, bleeding, vasoplegia, climbing pressor needs, RV dysfunction, or low CI.</li>
+    <li>If MAP falls, find the cause first — hypovolemia, bleeding, vasoplegia, tamponade, pump failure — before calling it "nitro intolerance."</li>
+    <li class="x">Don't reflexively stop a graft-protection drip without talking to CT surgery. Weigh perfusion against spasm risk, and document the response.</li>
+  </ul>
+
+  <h3>Hypotension risk stacks with</h3>
+  <ul>
+    <li>Other vasodilators: nicardipine, clevidipine, nitroprusside, hydralazine, ACE inhibitor/ARB/ARNI exposure, anesthetics and sedatives.</li>
+    <li>Milrinone, which dilates both systemic and pulmonary vessels. One radial-artery consensus protocol says nitrates may not be needed if the patient is already on milrinone — a program-specific call, not a replacement for the operative order set.<sup class="cite"><a href="#ref2" data-ref="2" aria-label="Source 2">2</a></sup></li>
+    <li>Diuresis or ultrafiltration that lowers preload.</li>
+    <li>PDE-5 inhibitors — a major, potentially severe interaction.<sup class="cite"><a href="#ref1" data-ref="1" aria-label="Source 1">1</a></sup></li>
+  </ul>
+
+  <h3>Spotting real graft spasm</h3>
+  <p>New or worsening ST changes, ventricular ectopy or VT/VF, new low output, new regional dysfunction, unexplained hypotension, or sudden ischemic instability. Treat it as urgent: check rhythm, oxygenation and ventilation, hemoglobin and bleeding, electrolytes, acid–base, hemodynamics, and tamponade. Systemic nitro may be part of early management, but persistent instability needs the surgeon now and may need angiography with targeted vasodilator therapy or intervention.<sup class="cite"><a href="#ref4" data-ref="4" aria-label="Source 4">4</a></sup></p>
+
+  <h3>What the evidence does and doesn't say</h3>
+  <p>The reason for antispasm therapy is solid, and both nitro and diltiazem increase arterial-graft flow in perioperative studies. But there's no single proven best dose, duration, or agent. A network meta-analysis of 27 studies (1,660 on-pump CABG patients) found diltiazem linked to lower odds of post-op atrial fibrillation and more protection against ischemic injury than nitro, with no mortality difference among diltiazem, nitro, and placebo.<sup class="cite"><a href="#ref4" data-ref="4" aria-label="Source 4">4</a></sup> For radial grafts, a 2024 European consensus suggests considering oral amlodipine or diltiazem for a year after surgery.<sup class="cite"><a href="#ref3" data-ref="3" aria-label="Source 3">3</a></sup> Low-dose nitro is one reasonable institutional approach — not proof it's best for everyone.</p>
+
+  <h3>How to say it in the note or at handoff</h3>
+  <div class="prompt"><b>Documentation example</b>"NTG 5 mcg/min is being continued for radial arterial-graft antispasm prophylaxis, not titrated for BP reduction. Maintain only while MAP, cardiac output, and end-organ perfusion remain acceptable; coordinate any changes with the CT surgery team."</div>
+  <p class="mantra">Know why the nitro is hanging before you touch the pump.</p>
+  <p class="srcline">Sources for this session: <sup class="cite"><a href="#ref2" data-ref="2" aria-label="Source 2">2</a>,<a href="#ref3" data-ref="3" aria-label="Source 3">3</a>,<a href="#ref4" data-ref="4" aria-label="Source 4">4</a>,<a href="#ref1" data-ref="1" aria-label="Source 1">1</a></sup>. Unit-practice items reflect THHBD practice. <a href="#" class="to-sources">See all sources</a></p>
+</section>
+
+<!-- 2 -->
+<section class="s" id="s2" data-title="Read the patient">
+  <h2>Match the drug to the physiology</h2>
+  <p class="sub">Post-op hearts swing fast between hypertension, vasoplegia, bleeding, stunning, and RV failure. Nitro helps some of these and worsens others.</p>
+  <div class="profiles">
+    <div class="prof go"><h4>Wet and hypertensive</h4><p class="verdict">Good match</p><p>High filling pressures, congestion, BP up, perfusion adequate. Low-to-moderate doses cut preload and help BP at the same time.<sup class="cite"><a href="#ref1" data-ref="1" aria-label="Source 1">1</a></sup></p></div>
+    <div class="prof care"><h4>Tight and hypertensive</h4><p class="verdict">Often a poor match</p><p>Main problem is high SVR. Low venodilating doses can lower preload without lowering SVR — and may push SVR higher. A more arterial agent usually fits better.<sup class="cite"><a href="#ref5" data-ref="5" aria-label="Source 5">5</a></sup> See <strong>The high-SVR trap</strong>.</p></div>
+    <div class="prof stop"><h4>Low output, low preload</h4><p class="verdict">Poor match — can make it worse</p><p>Low or normal CVP/PCWP, borderline MAP, low CI. Nitro drops venous return, stroke volume, output, and coronary perfusion pressure.<sup class="cite"><a href="#ref1" data-ref="1" aria-label="Source 1">1</a></sup></p></div>
+  </div>
+
+  <h3>Good reasons to run it<sup class="cite"><a href="#ref1" data-ref="1" aria-label="Source 1">1</a></sup></h3>
+  <ul>
+    <li>Post-op hypertension, where extra afterload threatens bleeding, graft stress, or myocardial oxygen demand.</li>
+    <li>High preload and pulmonary venous pressure with LV dysfunction or pulmonary edema — if perfusion is adequate and the patient isn't preload dependent.</li>
+    <li>Suspected coronary or graft spasm with adequate BP and volume.</li>
+    <li>Lowering wall stress and filling pressure to improve myocardial oxygen balance.</li>
+  </ul>
+
+  <div class="prompt"><b>Ask at the bedside</b>"New ST changes after CABG. Before we go up on the nitro, what else has to be ruled out?" <br><span style="color:var(--muted)">Look for: graft compromise, spasm, air, anemia or hypoxemia, hypotension, tamponade, rhythm problems, mechanical complications.</span></div>
+  <p class="mantra">Nitro doesn't fix the driver. Find the driver.</p>
+  <p class="srcline">Sources for this session: <sup class="cite"><a href="#ref1" data-ref="1" aria-label="Source 1">1</a></sup>. Unit-practice items reflect THHBD practice. <a href="#" class="to-sources">See all sources</a></p>
+</section>
+
+<!-- High SVR trap -->
+<section class="s" id="strap" data-title="The high-SVR trap">
+  <h2>When nitro makes the high-SVR patient worse</h2>
+  <p class="sub">High BP, high SVR, normal index, normal filling pressures. Reaching for low-dose nitro here can backfire.</p>
+
+  <h3>How it happens<sup class="cite"><a href="#ref5" data-ref="5" aria-label="Source 5">5</a></sup></h3>
+  <ol class="steps">
+    <li>Low dose mostly dilates veins, so less blood returns to the heart (lower preload).</li>
+    <li>A fresh post-op heart is often still preload sensitive, even with a normal index. Stroke volume and cardiac output drop.</li>
+    <li>Pressure sensors in the aorta and carotids sense less flow (baroreceptor unloading) and turn up sympathetic tone.</li>
+    <li>Arterioles clamp down. SVR stays high or climbs, heart rate may rise, and MAP barely moves.</li>
+  </ol>
+  <p>Nitro doesn't raise SVR by itself. The patient's reflex to lost preload and forward flow can outweigh its small low-dose arterial effect.<sup class="cite"><a href="#ref5" data-ref="5" aria-label="Source 5">5</a></sup> Part of the rise is also math: SVR = (MAP − CVP) ÷ CO × 80, so if MAP holds while CO falls, the number goes up. <span class="badge b-teach">Standard hemodynamic formula</span></p>
+  <p>Paced patients can't compensate with heart rate, so the reflex shows up more as vasoconstriction. Beta-blockers and sedation can blunt it, so not every patient does this. <span class="badge b-teach">Physiology teaching note</span> Reflex tachycardia with nitroglycerin is described in the label.<sup class="cite"><a href="#ref1" data-ref="1" aria-label="Source 1">1</a></sup></p>
+
+  <h3>The warning pattern</h3>
+  <ul class="checks">
+    <li class="x">Filling pressures drop, but CI and SV trend down</li>
+    <li class="x">SVR flat or rising, MAP barely changed</li>
+    <li class="x">HR creeping up (if not paced), extremities cooling</li>
+    <li class="x">SvO₂ falling, lactate rising, pressor needs or sympathetic tone climbing</li>
+  </ul>
+
+  <h3>Match the drug to the main problem<sup class="cite"><a href="#ref5" data-ref="5" aria-label="Source 5">5</a></sup></h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Main problem</th><th>What low-dose nitro does</th><th>Fit as a BP drug</th></tr></thead>
+    <tbody>
+      <tr><td>High MAP/SVR, normal or low-normal filling pressures, no congestion or ischemia</td><td>Mostly lowers preload; little direct SVR effect</td><td><span class="badge b-stop">Poor</span></td></tr>
+      <tr><td>High BP with high PAOP/LVEDP/CVP, congestion, or LV distention</td><td>Lowers preload, wall stress, and congestion</td><td><span class="badge b-ref">Often reasonable</span></td></tr>
+      <tr><td>High BP plus active ischemia or possible coronary spasm</td><td>Lowers filling pressure and oxygen demand; dilates coronaries</td><td><span class="badge b-ref">Often reasonable</span> while ischemia is worked up</td></tr>
+      <tr><td>Radial or other arterial graft protocol</td><td>Fixed low dose for antispasm, not BP control</td><td>Not a BP drug — adjust by perfusion and surgical plan</td></tr>
+      <tr><td>High MAP/SVR from pain, shivering, cold, high CO₂, agitation, pressors, or withdrawal</td><td>Doesn't fix the driver</td><td>Treat the trigger first, then pick a drug for what's left</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>The unit message</h3>
+  <div class="prompt"><b>Practice statement</b>For isolated post-op hypertension with high SVR and adequate or normal filling pressures, don't reflexively start or escalate low-dose nitro just for BP. First fix reversible sympathetic triggers, then use a drug whose main effect matches the target. Save low-dose nitro for ischemia, congestion or high filling pressures, or arterial-graft protection.<sup class="cite"><a href="#ref5" data-ref="5" aria-label="Source 5">5</a>,<a href="#ref6" data-ref="6" aria-label="Source 6">6</a></sup></div>
+  <p><span class="badge b-ref">Reference</span>In the ECLIPSE trials, clevidipine kept BP in the target range better than nitroglycerin in perioperative cardiac-surgery hypertension, with similar mortality to nitroglycerin and nicardipine.<sup class="cite"><a href="#ref6" data-ref="6" aria-label="Source 6">6</a></sup></p>
+
+  <h3>If nitro is chosen anyway</h3>
+  <p>Build in a short reassessment window instead of escalating automatically.</p>
+  <ul class="checks">
+    <li>Set a MAP goal and a lower MAP guardrail; titrate to MAP, not an isolated SBP.<sup class="cite"><a href="#ref7" data-ref="7" aria-label="Source 7">7</a></sup></li>
+    <li>Trend SV/CI and SVR together, not BP alone.</li>
+    <li>Follow preload: CVP, PA diastolic, PAOP, echo, chest-tube output, vent and PEEP effects.</li>
+    <li>Follow perfusion: SvO₂/ScvO₂, lactate, urine output, skin temperature and cap refill, mental status, acid–base.</li>
+    <li>Check triggers: pain, shivering, temperature, emergence agitation, hypoxemia, high CO₂ or acidosis, full bladder, volume and bleeding, pressor dose, withdrawal.</li>
+    <li class="x">Escalate early for new ischemia, rising lactate, falling CI, low urine output, ECG changes, or concern for graft dysfunction or tamponade.</li>
+  </ul>
+  <div class="unit"><span class="badge b-unit">Unit practice</span>If your patient is on low-dose nitro for graft protection (BIMA or radial), say so at handoff. It is not an antihypertensive dose — don't turn it up for high MAP unless CT surgery or the intensivist agrees preload reduction will help.</div>
+
+  <div class="prompt"><b>Ask at the bedside</b>"MAP 102, SVR 1,800, CI 2.6, CVP 7. Someone suggests going up on the nitro. What do you check first, and what would you expect the SVR to do?"</div>
+  <p class="mantra">High SVR is an arterial problem. Don't answer it with a venous drug.</p>
+  <p class="srcline">Sources for this session: <sup class="cite"><a href="#ref5" data-ref="5" aria-label="Source 5">5</a>,<a href="#ref6" data-ref="6" aria-label="Source 6">6</a>,<a href="#ref7" data-ref="7" aria-label="Source 7">7</a>,<a href="#ref1" data-ref="1" aria-label="Source 1">1</a></sup>. Unit-practice items reflect THHBD practice. <a href="#" class="to-sources">See all sources</a></p>
+</section>
+
+<!-- 3 -->
+<section class="s" id="s3" data-title="Before you titrate">
+  <h2>Set the target, then check the tank</h2>
+  <p class="sub">Know exactly what you're aiming at and confirm the patient has the volume to tolerate less venous return.</p>
+
+  <h3>Know the endpoint</h3>
+  <ul class="checks">
+    <li>MAP or SBP range from the order</li>
+    <li>Filling pressure trend: CVP, PAP, PCWP or PA diastolic</li>
+    <li>CO/CI, SVR, stroke volume, SvO₂/ScvO₂ where available</li>
+    <li>The clinical target: congestion, ischemia, spasm concern, or hypertension</li>
+    <li>Guardrails: minimum MAP, maximum dose, acceptable HR, when to call</li>
+  </ul>
+  <p>Don't chase a "normal" BP. Chronic hypertension, LVH, poor coronary reserve, or a tenuous RV may need a deliberately higher perfusion pressure.</p>
+
+  <h3>Check preload and perfusion first</h3>
+  <p>Signs the tank may be low: rising chest-tube output, falling hemoglobin, rising lactate, dropping urine output, cool extremities, narrowing pulse pressure. Look at the whole picture — MAP, HR and rhythm, filling pressures, CI, SvO₂, lactate, echo, urine, vent pressures, and chest-tube patency.</p>
+  <p>The label notes that patients with normal or low LV filling pressures may respond fully to 5 mcg/min and need especially cautious titration.<sup class="cite"><a href="#ref1" data-ref="1" aria-label="Source 1">1</a></sup></p>
+
+  <h3>Label-based start (non-adsorptive tubing)<sup class="cite"><a href="#ref1" data-ref="1" aria-label="Source 1">1</a></sup></h3>
+  <ol class="steps">
+    <li>Start at 5 mcg/min.</li>
+    <li>Increase by 5 mcg/min every 3–5 minutes until you see a response.</li>
+    <li>No response at 20 mcg/min: move to 10 mcg/min steps, then 20 mcg/min steps.</li>
+    <li>Once BP partially responds, slow down.</li>
+    <li>Settle on the lowest dose that reaches the endpoint while keeping systemic and coronary perfusion.</li>
+  </ol>
+  <p><span class="badge b-ref">Reference</span>DailyMed nitroglycerin in 5% dextrose labeling.<sup class="cite"><a href="#ref1" data-ref="1" aria-label="Source 1">1</a></sup></p>
+
+  <h3>Stop and reassess if you see</h3>
+  <ul class="checks">
+    <li class="x">Dose going up while MAP falls</li>
+    <li class="x">Falling CI or SvO₂, rising lactate</li>
+    <li class="x">Dropping urine output</li>
+    <li class="x">New ischemic ECG changes</li>
+    <li class="x">Reflex tachycardia — raises oxygen demand and shortens diastolic filling of the coronaries<sup class="cite"><a href="#ref1" data-ref="1" aria-label="Source 1">1</a></sup></li>
+  </ul>
+  <p>An arterial line is strongly preferred for any actively titrated post-op infusion. The label requires continuous BP and HR monitoring.<sup class="cite"><a href="#ref1" data-ref="1" aria-label="Source 1">1</a></sup></p>
+
+  <div class="prompt"><b>Ask at the bedside</b>"Chest tubes put out 200 mL last hour and the lactate ticked up. Your order says titrate nitro to SBP under 130. What do you do first?"</div>
+  <p class="mantra">Check the tank before you open the drain.</p>
+  <p class="srcline">Sources for this session: <sup class="cite"><a href="#ref1" data-ref="1" aria-label="Source 1">1</a></sup>. Unit-practice items reflect THHBD practice. <a href="#" class="to-sources">See all sources</a></p>
+</section>
+
+<!-- 4 -->
+<section class="s" id="s4" data-title="Hard stops">
+  <h2>Hazards to screen at start and at every handoff</h2>
+  <p class="sub">Some of these are contraindications; others just demand closer watching.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Hazard</th><th>Why it matters<sup class="cite"><a href="#ref1" data-ref="1" aria-label="Source 1">1</a></sup></th><th>What you do</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge b-stop">Hard stop</span>PDE-5 inhibitors (sildenafil, tadalafil, vardenafil)</td><td>Can markedly amplify nitrate hypotension</td><td>Hold until the responsible clinician says it's safe<sup class="cite"><a href="#ref1" data-ref="1" aria-label="Source 1">1</a></sup></td></tr>
+      <tr><td><span class="badge b-stop">Contraindicated</span>Tamponade, constrictive pericarditis, restrictive cardiomyopathy</td><td>Preload dependent — decompensate when venous return falls</td><td>Don't start; escalate<sup class="cite"><a href="#ref1" data-ref="1" aria-label="Source 1">1</a></sup></td></tr>
+      <tr><td>RV dysfunction or pulmonary hypertension</td><td>May lower PVR, but preload loss can still drop RV output</td><td>Watch RV filling, septal position, vent effects, PVR, and systemic pressure — not just PAP</td></tr>
+      <tr><td>Hypotension or occult bleeding</td><td>Severe hypotension can happen even at small doses when volume is low</td><td>Reassess volume status before and during titration</td></tr>
+      <tr><td>IV heparin</td><td>Nitro can interfere with heparin's effect</td><td>Follow aPTT or unit anticoagulation monitoring closely</td></tr>
+      <tr><td>Methemoglobinemia (rare)</td><td>Impairs oxygen delivery; more likely with higher or prolonged doses</td><td>Suspect with cyanosis, chocolate-brown blood, SpO₂ not matching PaO₂</td></tr>
+    </tbody>
+  </table></div>
+  <div class="prompt"><b>Ask at the bedside</b>"How do you find out if a post-op patient took a PDE-5 inhibitor before surgery? Where in the chart would you look, and who do you ask?"</div>
+  <p class="mantra">Ask about the little blue pill. Every time.</p>
+  <p class="srcline">Sources for this session: <sup class="cite"><a href="#ref1" data-ref="1" aria-label="Source 1">1</a></sup>. Unit-practice items reflect THHBD practice. <a href="#" class="to-sources">See all sources</a></p>
+</section>
+
+<!-- 5 -->
+<section class="s" id="s5" data-title="The line">
+  <h2>Delivery-system errors are dosing errors</h2>
+  <p class="sub">Nitroglycerin sticks to PVC tubing and some in-line filters, so the tubing changes how much drug actually reaches the patient.<sup class="cite"><a href="#ref1" data-ref="1" aria-label="Source 1">1</a></sup></p>
+  <ul class="checks">
+    <li>Use the approved non-adsorptive (non-PVC) tubing and the smart-pump library.</li>
+    <li>A dose that worked on PVC tubing isn't equivalent on low-adsorption tubing — more drug gets through.</li>
+    <li>Verify concentration, pump programming, line trace, and compatibility. Don't mix other drugs into the nitro bag.</li>
+    <li>Changing concentration? Replace or flush the set per policy so old drug sitting in the line doesn't cause a delayed dose change.</li>
+    <li>Count carrier volume in patients with ventricular, kidney, or liver dysfunction.</li>
+  </ul>
+  <div class="prompt"><b>Ask at the bedside</b>"Trace this line for me from bag to patient. What would happen to the delivered dose if someone spiked this bag on standard tubing?"</div>
+  <p class="mantra">Same rate, different tubing, different dose.</p>
+  <p class="srcline">Sources for this session: <sup class="cite"><a href="#ref1" data-ref="1" aria-label="Source 1">1</a></sup>. Unit-practice items reflect THHBD practice. <a href="#" class="to-sources">See all sources</a></p>
+</section>
+
+<!-- 6 -->
+<section class="s" id="s6" data-title="Weaning">
+  <h2>Come down deliberately</h2>
+  <p class="sub">As BP, filling pressures, ischemia, or congestion improve, wean in small steps and watch for rebound.</p>
+  <ul class="checks">
+    <li>Watch for rebound hypertension, recurrent ischemic signs, rising filling pressures, or pulmonary edema.</li>
+    <li>Tolerance builds with continuous exposure — the label describes substantial loss of effect after about 48 hours in one study.<sup class="cite"><a href="#ref1" data-ref="1" aria-label="Source 1">1</a></sup></li>
+    <li>Reassess daily: is IV nitro still indicated, or is it time for a different strategy?</li>
+    <li>Don't let the drip mask a recurring cause: pain, agitation, hypoxemia or high CO₂, shivering, fluid overload, vasoconstriction, graft concerns, medication withdrawal.</li>
+  </ul>
+  <div class="prompt"><b>Ask at the bedside</b>"The nitro keeps creeping up every night around 0200. What are three things you'd look at before calling it 'just hypertension'?"</div>
+  <p class="mantra">A drip that keeps climbing is asking a question.</p>
+  <p class="srcline">Sources for this session: <sup class="cite"><a href="#ref1" data-ref="1" aria-label="Source 1">1</a></sup>. Unit-practice items reflect THHBD practice. <a href="#" class="to-sources">See all sources</a></p>
+</section>
+
+<!-- 7 -->
+<section class="s" id="s7" data-title="Case: four beds">
+  <h2>Same drug, four very different beds</h2>
+  <p class="sub">Composite teaching cases — not real patients. Decide before you reveal. Reasoning draws on the label, the arterial-graft sources, and the high-SVR sources.<sup class="cite"><a href="#ref1" data-ref="1" aria-label="Source 1">1</a>,<a href="#ref2" data-ref="2" aria-label="Source 2">2</a>,<a href="#ref5" data-ref="5" aria-label="Source 5">5</a></sup></p>
+  <div class="cases">
+    <div class="case">
+      <h4>Bed A</h4>
+      <div class="vitals">
+        <div class="vit"><span>MAP</span><strong>94</strong></div>
+        <div class="vit"><span>CVP</span><strong>14</strong></div>
+        <div class="vit"><span>PA</span><strong>Rising</strong></div>
+        <div class="vit"><span>CI</span><strong>Adequate</strong></div>
+        <div class="vit"><span>SvO₂</span><strong>Adequate</strong></div>
+        <div class="vit"><span>CT output</span><strong>Stable</strong></div>
+      </div>
+      <p>Post-CABG, pulmonary congestion, no signs of tamponade or active bleeding.</p>
+      <button class="reveal" data-target="ansA">Reveal the reasoning</button>
+      <div class="answer" id="ansA"><p><strong>Reasonable to start.</strong> Begin at 5 mcg/min and titrate cautiously toward lower filling pressures and the ordered MAP range. The patient is "wet and hypertensive" with perfusion intact.</p></div>
+    </div>
+    <div class="case">
+      <h4>Bed B</h4>
+      <div class="vitals">
+        <div class="vit"><span>MAP</span><strong>64</strong></div>
+        <div class="vit"><span>CVP</span><strong>6</strong></div>
+        <div class="vit"><span>CI</span><strong>1.8</strong></div>
+        <div class="vit"><span>Lactate</span><strong>Rising</strong></div>
+        <div class="vit"><span>CT output</span><strong>High</strong></div>
+        <div class="vit"><span>Concern</span><strong>Bleeding</strong></div>
+      </div>
+      <p>Post-op, low output, chest-tube output raising concern for bleeding.</p>
+      <button class="reveal" data-target="ansB">Reveal the reasoning</button>
+      <div class="answer" id="ansB"><p><strong>Nitro likely makes this worse.</strong> It would cut venous return and output further. The priority is urgent assessment of volume and bleeding and the cause of low output, with escalation to the cardiac surgery team.</p></div>
+    </div>
+    <div class="case">
+      <h4>Bed C</h4>
+      <div class="vitals">
+        <div class="vit"><span>NTG</span><strong>5 fixed</strong></div>
+        <div class="vit"><span>MAP</span><strong>62, falling</strong></div>
+        <div class="vit"><span>Graft</span><strong>Radial</strong></div>
+        <div class="vit"><span>UOP</span><strong>Brisk</strong></div>
+        <div class="vit"><span>CVP</span><strong>Down</strong></div>
+        <div class="vit"><span>Diuretic</span><strong>Given</strong></div>
+      </div>
+      <p>Post-CABG with a radial artery graft, arrived on the graft-protection drip. MAP drifting down after diuresis.</p>
+      <button class="reveal" data-target="ansC">Reveal the reasoning</button>
+      <div class="answer" id="ansC"><p><strong>Find the cause, then call CT surgery before stopping.</strong> Falling CVP after diuresis points to relative hypovolemia, not "nitro intolerance." Check bleeding and the rest of the picture, and let the team weigh perfusion against spasm risk. Document what you did and how the patient responded.</p></div>
+    </div>
+    <div class="case">
+      <h4>Bed D</h4>
+      <div class="vitals">
+        <div class="vit"><span>MAP</span><strong>102</strong></div>
+        <div class="vit"><span>SVR</span><strong>High</strong></div>
+        <div class="vit"><span>CI</span><strong>Normal</strong></div>
+        <div class="vit"><span>CVP/PAD</span><strong>Normal</strong></div>
+        <div class="vit"><span>Temp</span><strong>Cool</strong></div>
+        <div class="vit"><span>Status</span><strong>Shivering</strong></div>
+      </div>
+      <p>Post-op, no congestion or ischemia. Nitro was started for BP and has been turned up twice. MAP is barely down, CI is drifting lower, SVR hasn't moved.</p>
+      <button class="reveal" data-target="ansD">Reveal the reasoning</button>
+      <div class="answer" id="ansD"><p><strong>The high-SVR trap.</strong> Nitro is lowering preload, not resistance, and the reflex is holding SVR up. Treat the shivering and warm the patient, check pain and agitation, and ask the team about an arterial agent that fits the problem. Don't keep escalating.</p></div>
+    </div>
+  </div>
+  <div class="prompt"><b>Ask at the bedside</b>"Bed B's order still says 'titrate nitro for SBP over 140.' What do you say when you call the team?"</div>
+</section>
+
+<!-- 8 -->
+<section class="s" id="s8" data-title="Quiz">
+  <h2>Check your understanding</h2>
+  <p class="sub">Eleven questions. <span class="score" id="score"></span></p>
+  <div id="quiz"></div>
+</section>
+
+<!-- Sources -->
+<section class="s" id="ssrc" data-title="Sources">
+  <h2>Sources</h2>
+  <p class="sub">Numbers in the module link here. Content marked <span class="badge b-unit">Unit practice</span> reflects THHBD practice, not a published source. Content marked <span class="badge b-teach">Teaching note</span> is general physiology used for teaching.</p>
+  <ol class="refs" id="refs"></ol>
+</section>
+
+<!-- 9 -->
+<section class="s" id="s9" data-title="Pocket card">
+  <h2>Pocket card</h2>
+  <p class="sub">Print just this card for badge-buddy or bedside reference.</p>
+  <div class="pocket">
+    <h3>IV Nitroglycerin · Post-Cardiac Surgery</h3>
+    <h5>Dose → dominant effect (approximate)</h5>
+    <ul>
+      <li>5–20 mcg/min: mainly venous — lowers filling pressures, congestion</li>
+      <li>20–50: strong venous, some arterial</li>
+      <li>&gt;50–100+: mixed; more SVR/MAP drop</li>
+      <li>High: more hypotension, reflex tachycardia, tolerance — reassess agent</li>
+      <li>THHBD practice: 5–10 mcg/min for BIMA graft patency</li>
+    </ul>
+    <h5>Arterial-graft protection (radial, BIMA)</h5>
+    <ul>
+      <li>Fixed low dose, ~24 h, then oral nitrate or CCB per CT surgery (THHBD BIMA: 5–10)</li>
+      <li>Not a BP drip · MAP falling? Find the cause · Call CT surgery before stopping</li>
+      <li>Stacks with milrinone, other vasodilators, diuresis, sedation</li>
+      <li>New ST changes, VT/VF, low output → suspect spasm, escalate now</li>
+    </ul>
+    <h5>High-SVR trap</h5>
+    <ul>
+      <li>High MAP/SVR + normal CI and filling = arterial problem; low-dose nitro is a poor match</li>
+      <li>Warning: MAP flat, CI down, SVR flat or up → stop escalating, treat triggers, ask for an arterial agent</li>
+    </ul>
+    <h5>Start (non-PVC tubing, per label)</h5>
+    <ul><li>5 mcg/min, ↑5 q3–5 min → no response at 20: ↑10, then ↑20 → slow once BP responds</li></ul>
+    <h5>Before every increase</h5>
+    <ul><li>Endpoint defined? · Tank full? (CT output, Hgb, lactate, UOP, CVP/PCWP) · MAP protecting coronaries?</li></ul>
+    <h5>Hard stops</h5>
+    <ul><li>PDE-5 inhibitors · tamponade · constriction · restrictive CM · low-preload, low-output state</li></ul>
+    <h5>Watch</h5>
+    <ul><li>Reflex tachycardia · heparin effect (aPTT) · tolerance ~48 h · methemoglobinemia (rare)</li></ul>
+    <p class="ps">Sources: [1] DailyMed NTG label · [2] MSTCVS radial artery recs · [5] ACCP CCSAP · [6] ECLIPSE · full list in module. THHBD dose = unit practice.</p>
+    <p class="pm">Know why it's hanging. Preload first, afterload second. Titrate to a goal.</p>
+  </div>
+  <button class="print" onclick="window.print()">Print pocket card</button>
+</section>
+
+</div></main>
+
+<footer><div class="wrap">
+  Teaching use only — follow your orders, unit policy, and the responsible surgeon or intensivist. Cases are composites with no patient identifiers. Full reference list is in the <a href="#" class="to-sources">Sources</a> tab.
+</div></footer>
+
+<script>
+// Tabs
+const secs=[...document.querySelectorAll('section.s')];
+const tabs=document.getElementById('tabs');
+secs.forEach((s,i)=>{
+  const b=document.createElement('button');
+  b.role='tab';b.id='t'+(i+1);b.setAttribute('aria-controls',s.id);
+  b.innerHTML='<span class="n">'+(i+1)+'</span>'+s.dataset.title;
+  b.onclick=()=>show(i);
+  tabs.appendChild(b);
+});
+function show(i){
+  secs.forEach((s,j)=>s.classList.toggle('on',j===i));
+  [...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+  try{localStorage.setItem('ntg-tab',i)}catch(e){}
+  window.scrollTo({top:document.querySelector('nav').offsetTop,behavior:'auto'});
+}
+let start=0;try{start=+localStorage.getItem('ntg-tab')||0}catch(e){}
+secs.forEach((s,j)=>s.classList.toggle('on',j===start));
+[...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===start));
+
+// Sources
+const REFS=[
+ {t:'Nitroglycerin in 5% Dextrose Injection — prescribing information',d:'FDA labeling via DailyMed, U.S. National Library of Medicine.',u:'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=8c52cdf6-87be-4719-b105-f08be096d462'},
+ {t:'Radial Artery Use Recommendations',d:'Michigan Society of Thoracic and Cardiovascular Surgeons Quality Collaborative. Consensus best-practice document.',u:'https://mstcvs.org/wp-content/uploads/2025/09/Radial-Artery-Use-Recommendations-1.pdf'},
+ {t:'Intraoperative and postoperative care in CABG — Ten Points to Remember (2024)',d:'American College of Cardiology summary of the 2024 European consensus.',u:'https://www.acc.org/latest-in-cardiology/ten-points-to-remember/2024/10/21/15/38/intraoperative-and-postoperative'},
+ {t:'Antispasm agents for arterial grafts in on-pump CABG: systematic review and network meta-analysis',d:'27 studies, 1,660 patients; nitroglycerin vs diltiazem vs placebo. PubMed Central.',u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC6117025/'},
+ {t:'CCSAP 2018 Book 1 (sample chapter)',d:'American College of Clinical Pharmacy, Critical Care Self-Assessment Program. Vasodilator pharmacology.',u:'https://www.accp.com/docs/bookstore/ccsap/ccsap2018b1_sample.pdf'},
+ {t:'The ECLIPSE trials: comparative studies of clevidipine to nitroglycerin, sodium nitroprusside, and nicardipine',d:'Perioperative hypertension in cardiac surgery. University of Kentucky Scholars record.',u:'https://scholars.uky.edu/en/publications/the-eclipse-trials-comparative-studies-of-clevidipine-to-nitrogly/'},
+ {t:'Hypertension Management Guideline (2023)',d:'SurgicalCriticalCare.net evidence-based practice guideline.',u:'https://www.surgicalcriticalcare.net/Guidelines/Hypertension%20Management%202023.pdf'}
+];
+document.getElementById('refs').innerHTML=REFS.map((r,i)=>'<li id="ref'+(i+1)+'"><span class="rn">'+(i+1)+'</span><div><div class="rt">'+r.t+'</div><div class="rd">'+r.d+'</div><a class="ru" href="'+r.u+'" target="_blank" rel="noopener">'+r.u+'</a></div></li>').join('');
+const srcIdx=secs.findIndex(x=>x.id==='ssrc');
+document.addEventListener('click',e=>{
+  const c=e.target.closest('.cite a, a.to-sources');
+  if(!c)return;
+  e.preventDefault();
+  show(srcIdx);
+  const n=c.dataset.ref;
+  if(n){
+    const li=document.getElementById('ref'+n);
+    li.scrollIntoView({block:'center'});
+    li.classList.add('flash');setTimeout(()=>li.classList.remove('flash'),1400);
+  }
+});
+
+// Dose ladder
+const bands=[
+ {max:0,name:'Off',effect:'No infusion running.',use:'Before starting: define the endpoint and check the tank.'},
+ {max:20,name:'5–20 mcg/min',effect:'Mainly venous dilation: blood pools in veins, less returns to the heart, filling pressures and congestion fall.',use:'High CVP, PA pressures, or PCWP with congestion; ischemia with adequate BP; cautious preload reduction.'},
+ {max:50,name:'20–50 mcg/min',effect:'Venous dilation stays strong; arterial dilation starts to show.',use:'Persistent hypertension or high filling pressures after the first response, while perfusion holds.'},
+ {max:100,name:'>50–100 mcg/min',effect:'Mixed venous and arterial dilation; bigger drops in SVR and MAP — still often venous-leaning compared with nitroprusside.',use:'Hypertension with ischemia or congestion when more afterload reduction is wanted and perfusion is secure.'},
+ {max:999,name:'High dose',effect:'Less extra arterial benefit per step; more hypotension, reflex tachycardia, tolerance, and loss of coronary perfusion pressure.',use:'Use selectively. Ask whether another agent fits the problem better.'}
+];
+const dose=document.getElementById('dose');
+function paint(){
+  const d=+dose.value;
+  document.getElementById('doseNum').textContent=d;
+  const b=bands.find(x=>d<=x.max);
+  // Illustrative curves: venous saturates early, arterial rises later
+  const v=d===0?0:Math.min(95,30+65*(1-Math.exp(-d/18)));
+  const a=d===0?0:Math.min(80,80/(1+Math.exp(-(d-70)/28)));
+  document.getElementById('vFill').style.width=v+'%';
+  document.getElementById('aFill').style.width=a+'%';
+  document.getElementById('bandName').textContent=b.name;
+  document.getElementById('bandEffect').textContent=b.effect;
+  document.getElementById('bandUse').textContent=b.use;
+}
+dose.addEventListener('input',paint);paint();
+
+// Case reveals
+document.querySelectorAll('.reveal').forEach(btn=>btn.onclick=()=>{
+  const a=document.getElementById(btn.dataset.target);
+  a.classList.toggle('on');
+  btn.textContent=a.classList.contains('on')?'Hide the reasoning':'Reveal the reasoning';
+});
+
+// Quiz
+const Q=[
+ {s:'Post-op MAP 64, CI 1.8, CVP 6, lactate rising, chest-tube output high. The nitro order is still active. Best move?',
+  o:['Start at 5 mcg/min and titrate slowly','Hold nitro; assess volume and bleeding; escalate to the surgery team','Start at 20 mcg/min to protect the grafts','Give a fluid bolus, then start nitro'],a:1,
+  w:'This is a low-output, low-preload, possible-bleeding picture. Nitro would cut venous return and output further. Find and fix the driver.',r:[1]},
+ {s:'Which history is a hard stop before starting IV nitroglycerin?',
+  o:['Beta-blocker taken the morning of surgery','Tadalafil use','Home ACE inhibitor','Statin therapy'],a:1,
+  w:'PDE-5 inhibitors (sildenafil, tadalafil, vardenafil) can markedly amplify nitrate hypotension. Hold until the responsible clinician clears it.',r:[1]},
+ {s:'The bag is moved from PVC tubing to non-adsorptive tubing at the same pump rate. The patient now gets:',
+  o:['Less drug','The same dose','More drug','A dose that depends only on concentration'],a:2,
+  w:'PVC tubing absorbs nitroglycerin. Low-adsorption tubing lets more drug reach the patient, so doses aren\'t interchangeable.',r:[1]},
+ {s:'Per the label, there\'s no response at 20 mcg/min. Next step?',
+  o:['Stop — the patient is a non-responder','Increase in 10 mcg/min steps, then 20 mcg/min steps','Jump to 100 mcg/min','Switch to PVC tubing'],a:1,
+  w:'After 20 mcg/min without response, the label allows 10 then 20 mcg/min increments, slowing once BP partly responds.',r:[1]},
+ {s:'The patient has been on continuous nitro for about two days and needs more to get the same effect. Most likely reason?',
+  o:['Methemoglobinemia','Tolerance','Pump malfunction','Heparin interaction'],a:1,
+  w:'Tolerance develops with continuous exposure; the label describes substantial loss of effect around 48 hours in one study. Reassess the indication and strategy.',r:[1]},
+ {s:'Your patient is on IV heparin and nitroglycerin is started. What needs closer attention?',
+  o:['Potassium','aPTT or unit anticoagulation monitoring','Blood glucose','Magnesium'],a:1,
+  w:'IV nitroglycerin can interfere with heparin\'s anticoagulant effect, so follow anticoagulation monitoring closely.',r:[1]},
+ {s:'A radial-artery graft patient is on fixed NTG 5 mcg/min. What is the drip mainly for?',
+  o:['Lowering BP','Reducing filling pressures','Preventing arterial-graft spasm','Treating pulmonary edema'],a:2,
+  w:'This is antispasm prophylaxis for the arterial conduit, not a BP or congestion drip. It is usually held at a fixed low dose per protocol.',r:[2]},
+ {s:'Same patient: MAP drops below target. Best first move?',
+  o:['Stop the nitro and chart it','Double the dose to protect the graft','Look for the cause and talk to CT surgery before stopping','Ignore it, since 5 mcg/min has no systemic effect'],a:2,
+  w:'Low dose still has some effect, but hypovolemia, bleeding, vasoplegia, or tamponade may be the real driver. Do not reflexively stop a graft-protection drip without the team.',r:[2, 1]},
+ {s:'Which drug running alongside low-dose NTG adds the most vasodilation to worry about?',
+  o:['Milrinone','Insulin','Amiodarone','Cefazolin'],a:0,
+  w:'Milrinone dilates systemic and pulmonary vessels, so hypotension risk stacks. Some protocols even skip nitrates when milrinone is running.',r:[2]},
+ {s:'High MAP, high SVR, normal CI, normal filling pressures. Low-dose nitro is started. What pattern would warn you it is backfiring?',
+  o:['MAP falls, CI rises, SVR falls','MAP barely changes, CI falls, SVR stays high or rises','Filling pressures rise, CI rises','Heart rate falls, SvO2 rises'],a:1,
+  w:'Lower preload drops output, the baroreflex tightens the arterioles, and SVR holds or climbs. Trend CI and SVR together, not BP alone.',r:[5]},
+ {s:'For isolated post-op hypertension with high SVR and normal filling pressures, what comes first?',
+  o:['Escalate nitro by 10 mcg/min','Fix triggers like pain, shivering, cold, high CO2, and agitation','Give a diuretic','Start milrinone'],a:1,
+  w:'Many high-SVR states are sympathetic. Treat the driver, then choose a drug whose main effect is arterial if BP is still high.',r:[5, 7]}
+];
+const qEl=document.getElementById('quiz');let right=0,done=0;
+Q.forEach((q,i)=>{
+  const d=document.createElement('div');d.className='q';
+  d.innerHTML='<p class="stem">'+(i+1)+'. '+q.s+'</p><div class="opts"></div><p class="why">'+q.w+'<span class="src">Source: '+q.r.map(n=>'['+n+'] '+REFS[n-1].t.split(' —')[0].split(':')[0]).join('; ')+'</span></p>';
+  const opts=d.querySelector('.opts');
+  q.o.forEach((t,j)=>{
+    const b=document.createElement('button');b.className='opt';b.textContent=t;
+    b.onclick=()=>{
+      if(d.dataset.done)return;d.dataset.done=1;done++;
+      if(j===q.a)right++;else b.classList.add('wrong');
+      opts.children[q.a].classList.add('right');
+      d.querySelector('.why').classList.add('on');
+      document.getElementById('score').textContent=right+' of '+done+' correct';
+    };
+    opts.appendChild(b);
+  });
+  qEl.appendChild(d);
+});
+</script>
+</body>
+</html>
