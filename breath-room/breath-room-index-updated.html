@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Breath Room — ICU Ventilator Management · Bedside Teaching Series</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1417;--bg2:#131d21;--card:#18252a;--line:#28393f;--ink:#e8eef0;--muted:#9fb1b6;
+  --teal:#2bb3a6;--teal2:#1d7f77;--ox:#b8475a;--ox2:#7d2a3a;--gold:#e0b44c;--gold2:#a07e2c;
+  --ok:#4fbf7a;--warn:#e0b44c;--bad:#d9556b;
+  --disp:'Fraunces',Georgia,serif;--body:'IBM Plex Sans',system-ui,sans-serif;--mono:'Space Mono',ui-monospace,monospace;
+}
+body.light{--bg:#f6f4ef;--bg2:#ece8df;--card:#ffffff;--line:#d9d3c6;--ink:#1b2326;--muted:#5b6a6e;--teal:#16867c;--ox:#9a3346;--gold:#9c7619}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+a{color:var(--teal)}
+header.top{padding:18px 16px 8px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.brand{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:var(--disp);font-weight:700;font-size:clamp(26px,5vw,40px);margin:4px 0 2px;line-height:1.1}
+h1 em{color:var(--teal);font-style:normal}
+.sub{color:var(--muted);font-size:14px;margin:0}
+.ctrls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lensbar{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lensbar button{background:transparent;color:var(--muted);border:0;padding:7px 11px;font-family:var(--mono);font-size:11px;cursor:pointer}
+.lensbar button.on{background:var(--teal);color:#06110f;font-weight:700}
+.btn{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:7px 11px;font-family:var(--mono);font-size:12px;cursor:pointer}
+.btn:hover{border-color:var(--teal)}
+.btn.primary{background:var(--teal);color:#06110f;border-color:var(--teal);font-weight:700}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;overflow-x:auto;gap:2px;padding:6px 8px;scrollbar-width:thin}
+nav.tabs button{flex:0 0 auto;background:transparent;border:1px solid transparent;color:var(--muted);padding:8px 11px;border-radius:8px;font-family:var(--body);font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap}
+nav.tabs button .n{font-family:var(--mono);font-size:10px;color:var(--gold);margin-right:5px}
+nav.tabs button.on{background:var(--card);border-color:var(--line);color:var(--ink)}
+main{max-width:1080px;margin:0 auto;padding:18px 16px 80px}
+section.panel{display:none}
+section.panel.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+h2{font-family:var(--disp);font-size:clamp(22px,4vw,30px);margin:0 0 4px}
+h3{font-family:var(--disp);font-size:19px;margin:22px 0 8px;color:var(--ink)}
+h4{margin:12px 0 6px;font-size:15px}
+.modes{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;padding:3px 7px;border-radius:5px;border:1px solid var(--line);color:var(--muted);text-transform:uppercase}
+.tag.ste{color:var(--teal);border-color:var(--teal2)}.tag.dia{color:var(--gold);border-color:var(--gold2)}.tag.int{color:#7fb7ff;border-color:#35557e}.tag.ani{color:var(--ox);border-color:var(--ox2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.lead{font-size:17px;color:var(--ink)}
+.muted{color:var(--muted)}
+.mono{font-family:var(--mono)}
+ul.ste,ol.ste{padding-left:20px;margin:6px 0}
+ul.ste li,ol.ste li{margin:4px 0}
+.chain{font-family:var(--mono);font-size:13px;background:var(--bg2);border-left:3px solid var(--teal);padding:9px 12px;border-radius:6px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+.chain.ox{border-left-color:var(--ox)}.chain.gold{border-left-color:var(--gold)}
+.gem{border-left:4px solid var(--gold);background:linear-gradient(90deg,rgba(224,180,76,.09),transparent)}
+.gem .gl{font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase}
+.warnbox{border-left:4px solid var(--ox);background:linear-gradient(90deg,rgba(184,71,90,.12),transparent)}
+.unitbox{border-left:4px solid var(--teal)}
+.unitlabel{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.badge{display:inline-block;font-family:var(--mono);font-size:10px;padding:2px 6px;border-radius:4px;margin-left:4px;vertical-align:middle}
+.b-g{background:rgba(43,179,166,.15);color:var(--teal)}
+.b-p{background:rgba(224,180,76,.15);color:var(--gold)}
+.b-v{background:rgba(184,71,90,.16);color:var(--ox)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:8px 7px;text-align:left;vertical-align:top}
+th{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:400}
+.tw{overflow-x:auto}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);font-family:var(--mono)}
+input[type=number],select{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;font-family:var(--mono);font-size:14px;width:100%}
+input[type=range]{width:100%;accent-color:var(--teal)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:8px 0}
+.out{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.kpi{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+.kpi .k{font-family:var(--mono);font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.kpi .v{font-family:var(--mono);font-size:20px;font-weight:700}
+.kpi.ok .v{color:var(--ok)}.kpi.warn .v{color:var(--warn)}.kpi.bad .v{color:var(--bad)}
+canvas{width:100%;display:block;background:#071012;border:1px solid var(--line);border-radius:12px}
+body.light canvas{background:#0b1517}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.seg button{background:var(--bg2);border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:7px 10px;font-size:13px;cursor:pointer}
+.seg button.on{border-color:var(--gold);color:var(--ink);background:rgba(224,180,76,.12)}
+svg.dia{width:100%;height:auto;display:block}
+svg.dia text{font-family:var(--body);fill:var(--ink)}
+svg.dia .mono{font-family:var(--mono)}
+.check{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.check input{margin-top:4px;accent-color:var(--teal);width:17px;height:17px;flex:0 0 auto}
+.result{font-family:var(--mono);font-weight:700;padding:10px 12px;border-radius:8px;margin-top:10px}
+.r-ok{background:rgba(79,191,122,.14);color:var(--ok)}.r-bad{background:rgba(217,85,107,.14);color:var(--bad)}.r-warn{background:rgba(224,180,76,.14);color:var(--warn)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.q .qh{font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:.1em;text-transform:uppercase}
+.q p.qt{margin:6px 0 10px;font-weight:500}
+.q button.opt{display:block;width:100%;text-align:left;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 11px;margin:5px 0;font-size:14px;cursor:pointer;font-family:var(--body)}
+.q button.opt.right{border-color:var(--ok);background:rgba(79,191,122,.12)}
+.q button.opt.wrong{border-color:var(--bad);background:rgba(217,85,107,.12)}
+.q .rat{display:none;margin-top:8px;font-size:14px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+.q.done .rat{display:block}
+.score{position:sticky;top:52px;z-index:5;background:var(--bg);padding:8px 0;font-family:var(--mono)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+details summary{cursor:pointer;font-weight:600}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:3px;margin-right:5px;vertical-align:middle}
+.ladder{display:flex;flex-direction:column;gap:0;position:relative;margin:10px 0}
+.rung{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:stretch}
+.rung .dot{display:flex;flex-direction:column;align-items:center}
+.rung .dot b{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;background:var(--bg2);border:2px solid var(--teal);color:var(--teal)}
+.rung .dot span{flex:1;width:2px;background:var(--line)}
+.rung .body{padding:4px 0 16px}
+.rung.hot .dot b{border-color:var(--ox);color:var(--ox)}
+.rung.gold .dot b{border-color:var(--gold);color:var(--gold)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:16px;text-align:center}
+.hidden-lens{display:none!important}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-family:var(--mono);font-size:11px;border:1px solid var(--line);margin:2px}
+@media print{
+  header.top .ctrls,nav.tabs,footer,.noprint{display:none!important}
+  body{background:#fff;color:#000}
+  .card,.q,details{border-color:#bbb;background:#fff}
+  canvas{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div>
+      <div class="eyebrow">Bedside Teaching Series · Critical Care</div>
+      <h1>The <em>Breath</em> Room</h1>
+      <p class="sub">ICU ventilator management — modes, mechanics, ABGs, waveforms, alarms, rescue, liberation and NIV.</p>
+    </div>
+    <div class="ctrls">
+      <div class="lensbar" role="group" aria-label="Unit lens">
+        <button data-lens="all" class="on">ALL UNITS</button>
+        <button data-lens="cvicu">CVICU</button>
+        <button data-lens="micu">MICU</button>
+        <button data-lens="neuro">NEURO ICU</button>
+      </div>
+      <button class="btn" id="themeBtn" aria-label="Toggle light or dark mode">◐ Theme</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="Modules"></nav>
+
+<main>
+
+<!-- ============ 0 START ============ -->
+<section class="panel" id="start" data-title="Start Here" data-n="00">
+  <h2>Start here</h2>
+  <div class="modes"><span class="tag ste">STE80</span><span class="tag dia">Diagram</span></div>
+  <p class="lead">The ventilator does two jobs. It puts oxygen <b>in</b>. It takes carbon dioxide <b>out</b>. Each job has its own knobs. Learn the knobs first. Then learn what can go wrong.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">The two-knob map</h3>
+    <svg class="dia" viewBox="0 0 760 300" role="img" aria-label="Oxygenation knobs FiO2 and PEEP drive PaO2. Ventilation knobs rate and tidal volume drive minute ventilation and PaCO2.">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9fb1b6"/></marker></defs>
+      <rect x="10" y="10" width="360" height="280" rx="16" fill="rgba(43,179,166,.08)" stroke="#2bb3a6"/>
+      <text x="30" y="40" font-size="18" font-weight="700" fill="#2bb3a6">OXYGENATION</text>
+      <text x="30" y="60" font-size="12" class="mono" fill="#9fb1b6">Goal: PaO₂ / SpO₂</text>
+      <rect x="30" y="85" width="130" height="50" rx="10" fill="#18252a" stroke="#2bb3a6"/><text x="95" y="116" text-anchor="middle" font-size="16" font-weight="600">FiO₂</text>
+      <rect x="30" y="160" width="130" height="50" rx="10" fill="#18252a" stroke="#2bb3a6"/><text x="95" y="191" text-anchor="middle" font-size="16" font-weight="600">PEEP</text>
+      <rect x="215" y="120" width="135" height="56" rx="10" fill="#18252a" stroke="#2bb3a6"/><text x="282" y="144" text-anchor="middle" font-size="13">Mean airway</text><text x="282" y="162" text-anchor="middle" font-size="13">pressure ↑</text>
+      <line x1="160" y1="110" x2="212" y2="140" stroke="#9fb1b6" marker-end="url(#ar)"/>
+      <line x1="160" y1="185" x2="212" y2="158" stroke="#9fb1b6" marker-end="url(#ar)"/>
+      <text x="30" y="245" font-size="13" fill="#9fb1b6">PEEP opens alveoli → more surface</text>
+      <text x="30" y="265" font-size="13" fill="#9fb1b6">FiO₂ raises the O₂ gradient</text>
+      <rect x="390" y="10" width="360" height="280" rx="16" fill="rgba(224,180,76,.08)" stroke="#e0b44c"/>
+      <text x="410" y="40" font-size="18" font-weight="700" fill="#e0b44c">VENTILATION</text>
+      <text x="410" y="60" font-size="12" class="mono" fill="#9fb1b6">Goal: PaCO₂ / pH</text>
+      <rect x="410" y="85" width="130" height="50" rx="10" fill="#18252a" stroke="#e0b44c"/><text x="475" y="116" text-anchor="middle" font-size="16" font-weight="600">Rate (RR)</text>
+      <rect x="410" y="160" width="130" height="50" rx="10" fill="#18252a" stroke="#e0b44c"/><text x="475" y="191" text-anchor="middle" font-size="16" font-weight="600">Tidal vol (Vt)</text>
+      <rect x="595" y="120" width="135" height="56" rx="10" fill="#18252a" stroke="#e0b44c"/><text x="662" y="144" text-anchor="middle" font-size="13">Minute vent</text><text x="662" y="162" text-anchor="middle" font-size="13" class="mono">VE = RR × Vt</text>
+      <line x1="540" y1="110" x2="592" y2="140" stroke="#9fb1b6" marker-end="url(#ar)"/>
+      <line x1="540" y1="185" x2="592" y2="158" stroke="#9fb1b6" marker-end="url(#ar)"/>
+      <text x="410" y="245" font-size="13" fill="#9fb1b6">VE ↑ → PaCO₂ ↓ → pH ↑</text>
+      <text x="410" y="265" font-size="13" fill="#9fb1b6">Change RR first. Keep Vt lung-protective.</text>
+    </svg>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="margin-top:0">How to use this series</h3>
+      <ol class="ste">
+        <li>Pick your unit with the <b>Unit Lens</b> (top right). Unit-specific boxes show for that unit only.</li>
+        <li>Work through the modules in order. Each module takes 5–10 minutes at the bedside.</li>
+        <li>Use the simulators to change one variable. Watch what moves.</li>
+        <li>Finish with the Quiz. Print the Quick Card for your badge.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Labels used here</h3>
+      <p><span class="tag ste">STE80</span> short, plain instructions</p>
+      <p><span class="tag dia">Diagram</span> flowcharts, maps, decision trees</p>
+      <p><span class="tag int">Interactive</span> calculators and simulators</p>
+      <p><span class="tag ani">Animated</span> waveforms that move over time</p>
+      <p style="margin-bottom:0"><span class="badge b-g">GUIDELINE</span> from a published guideline or trial · <span class="badge b-p">TYPICAL</span> common practice range · <span class="badge b-v">VERIFY LOCAL</span> check your protocol</p>
+    </div>
+  </div>
+
+  <div class="card warnbox">
+    <b>Educational use only.</b> The simulators use simple physics models. They are not validated clinical tools. They do not replace provider orders, respiratory therapy assessment, or local policy. Numbers marked <span class="badge b-p">TYPICAL</span> or <span class="badge b-v">VERIFY LOCAL</span> vary by unit and patient. No patient data is stored or sent anywhere.
+  </div>
+</section>
+
+<!-- ============ 1 GAS EXCHANGE ============ -->
+<section class="panel" id="gas" data-title="Gas Exchange" data-n="01">
+  <h2>Module 1 · Gas exchange in 5 minutes</h2>
+  <div class="modes"><span class="tag ste">STE80</span><span class="tag dia">Diagram</span></div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="margin-top:0">Oxygenation problem</h3>
+      <p>The PaO₂ or SpO₂ is low. Blood passes alveoli that do not get air (shunt) or get too little air (V/Q mismatch).</p>
+      <div class="chain">Collapse / fluid / pus → shunt → PaO₂ ↓ → add PEEP + FiO₂</div>
+      <p class="muted">FiO₂ alone fixes V/Q mismatch well. FiO₂ alone fixes true shunt poorly. Shunt needs open alveoli — that is PEEP.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Ventilation problem</h3>
+      <p>The PaCO₂ is high. The patient does not move enough air, or too much air goes to dead space.</p>
+      <div class="chain gold">VE ↓ or dead space ↑ → PaCO₂ ↑ → pH ↓ → raise RR (or Vt)</div>
+      <p class="muted">Dead space goes up with PE, low cardiac output, and overdistension from too much PEEP.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Normal values to anchor on</h3>
+    <div class="tw"><table>
+      <tr><th>Value</th><th>Normal</th><th>Bedside meaning</th></tr>
+      <tr><td>pH</td><td class="mono">7.35–7.45</td><td>&lt;7.35 acidemia · &gt;7.45 alkalemia</td></tr>
+      <tr><td>PaCO₂</td><td class="mono">35–45 mmHg</td><td>The ventilation number</td></tr>
+      <tr><td>HCO₃⁻</td><td class="mono">22–26 mEq/L</td><td>The metabolic number</td></tr>
+      <tr><td>PaO₂</td><td class="mono">80–100 mmHg (room air)</td><td>The oxygenation number</td></tr>
+      <tr><td>P/F ratio</td><td class="mono">&gt;400</td><td>PaO₂ ÷ FiO₂ (decimal). Lower = worse lung</td></tr>
+      <tr><td>Minute ventilation</td><td class="mono">5–8 L/min</td><td>Higher need in sepsis, fever, metabolic acidosis</td></tr>
+      <tr><td>ETT cuff pressure</td><td class="mono">20–30 cmH₂O</td><td>Too low → aspiration/leak · too high → tracheal injury</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card gem"><div class="gl">Clinical gem</div>
+    <p style="margin:4px 0 0">SpO₂ 88–92% and PaO₂ 55–80 are often <b>enough</b> in ARDS. Chasing 100% with high FiO₂ and high pressure can hurt the lung. Know your patient's target before you titrate. <span class="badge b-g">GUIDELINE</span></p>
+  </div>
+
+  <h3>Heart–lung interaction (why the BP drops after intubation)</h3>
+  <div class="card">
+    <div class="chain ox">Positive pressure → intrathoracic pressure ↑ → venous return ↓ → RV preload ↓ → CO ↓ → BP ↓</div>
+    <div class="chain">Positive pressure → LV transmural pressure ↓ → LV afterload ↓ → helps a failing LV</div>
+    <div class="chain ox">High PEEP / overdistension → PVR ↑ → RV afterload ↑ → RV strain</div>
+    <ul class="ste">
+      <li>Expect hypotension after intubation. Have fluid and a pressor ready.</li>
+      <li>Hypovolemic patients drop the most.</li>
+      <li>A failing LV often <i>improves</i> on positive pressure. A failing RV often gets <i>worse</i>.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 2 MODES ============ -->
+<section class="panel" id="modes" data-title="Modes + Simulator" data-n="02">
+  <h2>Module 2 · Modes — and a live waveform simulator</h2>
+  <div class="modes"><span class="tag ste">STE80</span><span class="tag dia">Diagram</span><span class="tag int">Interactive</span><span class="tag ani">Animated</span></div>
+
+  <p class="lead">Every mode answers three questions. <b>What starts the breath?</b> (trigger) <b>What limits it?</b> (volume or pressure) <b>What ends it?</b> (cycle).</p>
+
+  <div class="card tw">
+    <table>
+      <tr><th>Mode</th><th>You set</th><th>Varies</th><th>Use it for</th><th>Watch for</th></tr>
+      <tr><td><b>VC-AC</b><br><span class="muted mono">volume control</span></td><td>Vt, RR, flow, PEEP, FiO₂</td><td>Pressure</td><td>Most new intubations. Easy Pplat check.</td><td>Peak pressure rise = lung or tube problem. Flow starvation.</td></tr>
+      <tr><td><b>PC-AC</b><br><span class="muted mono">pressure control</span></td><td>Pinsp, Ti, RR, PEEP, FiO₂</td><td>Tidal volume</td><td>ARDS, comfort, leaks</td><td>Vt falls when compliance falls. Watch exhaled Vt.</td></tr>
+      <tr><td><b>PRVC</b><br><span class="muted mono">VC+ / AutoFlow</span></td><td>Target Vt, RR, PEEP, FiO₂</td><td>Pressure (auto-adjusts)</td><td>Common default in many ICUs</td><td>Strong patient effort → vent lowers support → Vt can climb.</td></tr>
+      <tr><td><b>SIMV</b></td><td>Mandatory Vt + RR, PS for extra breaths</td><td>Spont breaths</td><td>Some post-op protocols <span class="badge b-v">VERIFY LOCAL</span></td><td>Not a weaning mode by itself. Work of breathing can be high.</td></tr>
+      <tr><td><b>PSV</b><br><span class="muted mono">pressure support</span></td><td>PS, PEEP, FiO₂</td><td>RR, Vt, Ti</td><td>Awake patients, SBTs</td><td>No backup rate on some settings. Apnea alarm. Fatigue.</td></tr>
+      <tr><td><b>CPAP</b></td><td>PEEP (± small PS), FiO₂</td><td>All breathing</td><td>SBT, readiness check</td><td>Patient does all the work.</td></tr>
+      <tr><td><b>APRV</b><br><span class="muted mono">BiLevel / Bi-Vent</span></td><td>P-high, P-low, T-high, T-low</td><td>Vt</td><td>Rescue oxygenation in some ARDS programs <span class="badge b-v">VERIFY LOCAL</span></td><td>Needs RT/provider expertise. T-low too long → derecruitment.</td></tr>
+    </table>
+  </div>
+
+  <h3>Which mode? — decision tree</h3>
+  <div class="card">
+    <svg class="dia" viewBox="0 0 760 330" role="img" aria-label="Decision tree for choosing a ventilator mode">
+      <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9fb1b6"/></marker></defs>
+      <rect x="270" y="10" width="220" height="44" rx="10" fill="#18252a" stroke="#e0b44c"/><text x="380" y="37" text-anchor="middle" font-size="14" font-weight="600">Does the patient trigger reliably?</text>
+      <line x1="320" y1="54" x2="170" y2="96" stroke="#9fb1b6" marker-end="url(#ar2)"/><text x="225" y="72" font-size="12" class="mono" fill="#d9556b">NO</text>
+      <line x1="440" y1="54" x2="590" y2="96" stroke="#9fb1b6" marker-end="url(#ar2)"/><text x="520" y="72" font-size="12" class="mono" fill="#4fbf7a">YES</text>
+      <rect x="60" y="98" width="220" height="44" rx="10" fill="#18252a" stroke="#2bb3a6"/><text x="170" y="125" text-anchor="middle" font-size="14">Full support: AC mode</text>
+      <rect x="480" y="98" width="220" height="44" rx="10" fill="#18252a" stroke="#e0b44c"/><text x="590" y="118" text-anchor="middle" font-size="13">Stable, low FiO₂/PEEP,</text><text x="590" y="134" text-anchor="middle" font-size="13">passing SAT?</text>
+      <line x1="130" y1="142" x2="80" y2="190" stroke="#9fb1b6" marker-end="url(#ar2)"/>
+      <line x1="210" y1="142" x2="260" y2="190" stroke="#9fb1b6" marker-end="url(#ar2)"/>
+      <rect x="10" y="192" width="150" height="60" rx="10" fill="#18252a" stroke="#2bb3a6"/><text x="85" y="216" text-anchor="middle" font-size="13" font-weight="600">VC-AC / PRVC</text><text x="85" y="236" text-anchor="middle" font-size="12" fill="#9fb1b6">Guaranteed Vt</text>
+      <rect x="190" y="192" width="150" height="60" rx="10" fill="#18252a" stroke="#2bb3a6"/><text x="265" y="216" text-anchor="middle" font-size="13" font-weight="600">PC-AC</text><text x="265" y="236" text-anchor="middle" font-size="12" fill="#9fb1b6">Pressure-limited</text>
+      <line x1="560" y1="142" x2="500" y2="190" stroke="#9fb1b6" marker-end="url(#ar2)"/><text x="505" y="170" font-size="12" class="mono" fill="#d9556b">NO</text>
+      <line x1="620" y1="142" x2="680" y2="190" stroke="#9fb1b6" marker-end="url(#ar2)"/><text x="660" y="170" font-size="12" class="mono" fill="#4fbf7a">YES</text>
+      <rect x="400" y="192" width="170" height="60" rx="10" fill="#18252a" stroke="#e0b44c"/><text x="485" y="216" text-anchor="middle" font-size="13" font-weight="600">Stay on AC</text><text x="485" y="236" text-anchor="middle" font-size="12" fill="#9fb1b6">Fix the cause first</text>
+      <rect x="590" y="192" width="160" height="60" rx="10" fill="#18252a" stroke="#4fbf7a"/><text x="670" y="216" text-anchor="middle" font-size="13" font-weight="600">SBT on PSV/CPAP</text><text x="670" y="236" text-anchor="middle" font-size="12" fill="#9fb1b6">See Module 9</text>
+      <text x="10" y="300" font-size="12" fill="#9fb1b6">Refractory hypoxemia in ARDS → see Module 8 (rescue ladder). APRV only with an experienced team.</text>
+    </svg>
+  </div>
+
+  <h3>Live waveform simulator</h3>
+  <div class="card">
+    <p class="muted" style="margin-top:0">Change one knob at a time. Raise resistance and rate together — watch flow fail to return to zero (auto-PEEP). Lower compliance in PC — watch tidal volume fall.</p>
+    <div class="seg" id="simMode">
+      <button data-m="VC" class="on">VC-AC</button><button data-m="PC">PC-AC</button><button data-m="PSV">PSV</button><button data-m="CPAP">CPAP</button>
+    </div>
+    <div class="form" id="simForm">
+      <label class="f">RATE /min <input type="range" id="sRR" min="6" max="35" value="14"><span id="vRR"></span></label>
+      <label class="f" id="lVt">Vt mL <input type="range" id="sVt" min="250" max="800" step="10" value="450"><span id="vVt"></span></label>
+      <label class="f" id="lPi">PINSP / PS cmH₂O <input type="range" id="sPi" min="5" max="30" value="15"><span id="vPi"></span></label>
+      <label class="f">PEEP cmH₂O <input type="range" id="sPEEP" min="0" max="20" value="5"><span id="vPEEP"></span></label>
+      <label class="f">COMPLIANCE mL/cmH₂O <input type="range" id="sC" min="15" max="80" value="45"><span id="vC"></span></label>
+      <label class="f">RESISTANCE cmH₂O/L/s <input type="range" id="sR" min="5" max="35" value="10"><span id="vR"></span></label>
+    </div>
+    <canvas id="simCanvas" width="1000" height="420" aria-label="Animated pressure, flow and volume waveforms"></canvas>
+    <div class="legend" style="margin-top:6px"><span><i style="background:#e0b44c"></i>Pressure</span><span><i style="background:#2bb3a6"></i>Flow</span><span><i style="background:#d9556b"></i>Volume</span></div>
+    <div class="kpis" id="simKpi" style="margin-top:10px"></div>
+    <p class="muted" style="font-size:12px;margin-bottom:0">Model: single-compartment lung (pressure = flow × resistance + volume ÷ compliance). VC uses a square flow wave with a 0.3 s inspiratory hold so you can see the plateau. Teaching model only.</p>
+  </div>
+
+  <div class="card gem"><div class="gl">Clinical gem</div>
+    <p style="margin:4px 0 0"><b>Volume mode:</b> watch the <i>pressure</i>. <b>Pressure mode:</b> watch the <i>volume</i>. The number the vent does not control is the one that tells you the lung changed.</p>
+  </div>
+</section>
+
+<!-- ============ 3 SETUP ============ -->
+<section class="panel" id="setup" data-title="Initial Settings" data-n="03">
+  <h2>Module 3 · Initial settings and lung protection</h2>
+  <div class="modes"><span class="tag ste">STE80</span><span class="tag int">Interactive</span></div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Step 1 · Calculate predicted body weight (PBW)</h3>
+    <p>Set tidal volume by <b>height and sex</b>, not actual weight. Lungs do not grow with weight.</p>
+    <div class="form">
+      <label class="f">SEX <select id="pbwSex"><option value="m">Male</option><option value="f">Female</option></select></label>
+      <label class="f">HEIGHT <input type="number" id="pbwH" value="170" min="120" max="230"></label>
+      <label class="f">UNIT <select id="pbwU"><option value="cm">cm</option><option value="in">inches</option></select></label>
+    </div>
+    <div class="out" id="pbwOut"></div>
+    <p class="muted" style="font-size:12px">PBW male = 50 + 0.91 × (height cm − 152.4). Female = 45.5 + 0.91 × (height cm − 152.4). <span class="badge b-g">GUIDELINE</span> ARDSNet</p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Step 2 · Starting settings by scenario</h3>
+    <div class="tw"><table>
+      <tr><th>Scenario</th><th>Vt</th><th>RR</th><th>PEEP</th><th>FiO₂</th><th>Key goal</th></tr>
+      <tr><td>Standard (no ARDS)</td><td class="mono">6–8 mL/kg PBW</td><td class="mono">14–18</td><td class="mono">5</td><td class="mono">Start 1.0 → wean</td><td>SpO₂ ~92–96%, normal pH <span class="badge b-p">TYPICAL</span></td></tr>
+      <tr><td>ARDS</td><td class="mono">6 mL/kg PBW (4–8)</td><td class="mono">up to 35</td><td class="mono">PEEP/FiO₂ table</td><td class="mono">per table</td><td>Pplat ≤30, pH ≥7.30, SpO₂ 88–95% <span class="badge b-g">GUIDELINE</span></td></tr>
+      <tr><td>Obstructive (asthma/COPD)</td><td class="mono">6–8 mL/kg PBW</td><td class="mono">10–14 (low)</td><td class="mono">low (≈5)</td><td class="mono">titrate</td><td>Long expiration, I:E ≥1:3, accept higher PaCO₂ <span class="badge b-p">TYPICAL</span></td></tr>
+      <tr class="lensrow" data-unit="neuro"><td>Brain injury / ↑ICP</td><td class="mono">6–8 mL/kg PBW</td><td class="mono">set to PaCO₂</td><td class="mono">5–8</td><td class="mono">titrate</td><td>PaCO₂ 35–45, avoid hypoxia <span class="badge b-g">GUIDELINE</span></td></tr>
+      <tr class="lensrow" data-unit="cvicu"><td>Post-cardiac surgery</td><td class="mono">6–8 mL/kg PBW</td><td class="mono">12–16</td><td class="mono">5–8</td><td class="mono">wean to ≤0.5</td><td>Early extubation pathway <span class="badge b-v">VERIFY LOCAL</span></td></tr>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Step 3 · ARDSNet PEEP/FiO₂ table (lower-PEEP version)</h3>
+    <p>Move the slider. Each step is one allowed FiO₂/PEEP pair. Step up when oxygenation is below goal. Step down when above goal.</p>
+    <input type="range" id="peepSlider" min="0" max="13" value="2" aria-label="PEEP FiO2 step">
+    <div class="kpis" style="margin-top:10px">
+      <div class="kpi"><div class="k">Step</div><div class="v" id="pfStep">3</div></div>
+      <div class="kpi"><div class="k">FiO₂</div><div class="v" id="pfFi">0.4</div></div>
+      <div class="kpi"><div class="k">PEEP</div><div class="v" id="pfPe">8</div></div>
+    </div>
+    <p class="muted" style="font-size:12px">Oxygenation goal: PaO₂ 55–80 mmHg or SpO₂ 88–95%. Source: NHLBI ARDS Network protocol. A higher-PEEP table also exists; the 2024 ATS update suggests higher PEEP without prolonged recruitment maneuvers in moderate–severe ARDS. <span class="badge b-v">VERIFY LOCAL</span> which table your unit uses.</p>
+  </div>
+
+  <div class="card gem"><div class="gl">Clinical gem</div>
+    <p style="margin:4px 0 0">A short, heavy patient and a tall, thin patient of the same weight need <b>different</b> tidal volumes. Always ask: "What is the height?" Many charts carry a guessed height — measure it if you can.</p>
+  </div>
+</section>
+
+<!-- ============ 4 PRESSURES ============ -->
+<section class="panel" id="press" data-title="Pressures" data-n="04">
+  <h2>Module 4 · Peak, plateau and driving pressure</h2>
+  <div class="modes"><span class="tag ste">STE80</span><span class="tag dia">Diagram</span><span class="tag int">Interactive</span></div>
+
+  <div class="grid g3">
+    <div class="card"><h4 style="margin-top:0">Peak pressure (Ppeak)</h4><p>Pressure to push air through the <b>tube and airways</b> plus stretch the lung. Read it every breath.</p></div>
+    <div class="card"><h4 style="margin-top:0">Plateau pressure (Pplat)</h4><p>Pressure in the <b>alveoli</b> with no flow. Do a 0.5 s inspiratory hold to read it. Goal ≤30 cmH₂O. <span class="badge b-g">GUIDELINE</span></p></div>
+    <div class="card"><h4 style="margin-top:0">Driving pressure (ΔP)</h4><p>Pplat − PEEP. It shows the stress on the open lung. Lower is better; many teams aim ≤15. <span class="badge b-p">TYPICAL</span></p></div>
+  </div>
+
+  <h3>High peak pressure alarm — decision tree</h3>
+  <div class="card">
+    <svg class="dia" viewBox="0 0 760 300" role="img" aria-label="If peak pressure is high, check plateau. Normal plateau means airway resistance problem. High plateau means compliance problem.">
+      <defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9fb1b6"/></marker></defs>
+      <rect x="260" y="10" width="240" height="44" rx="10" fill="#18252a" stroke="#d9556b"/><text x="380" y="37" text-anchor="middle" font-size="14" font-weight="600">Ppeak HIGH → do an insp hold</text>
+      <line x1="320" y1="54" x2="190" y2="94" stroke="#9fb1b6" marker-end="url(#ar3)"/>
+      <line x1="440" y1="54" x2="570" y2="94" stroke="#9fb1b6" marker-end="url(#ar3)"/>
+      <rect x="40" y="96" width="300" height="56" rx="10" fill="rgba(43,179,166,.1)" stroke="#2bb3a6"/><text x="190" y="120" text-anchor="middle" font-size="14" font-weight="600">Pplat NORMAL (gap &gt;10)</text><text x="190" y="140" text-anchor="middle" font-size="13" fill="#9fb1b6">= RESISTANCE problem</text>
+      <rect x="420" y="96" width="300" height="56" rx="10" fill="rgba(224,180,76,.1)" stroke="#e0b44c"/><text x="570" y="120" text-anchor="middle" font-size="14" font-weight="600">Pplat HIGH too</text><text x="570" y="140" text-anchor="middle" font-size="13" fill="#9fb1b6">= COMPLIANCE problem</text>
+      <text x="50" y="185" font-size="13">• Kinked / bitten tube → bite block</text>
+      <text x="50" y="207" font-size="13">• Secretions / mucus plug → suction</text>
+      <text x="50" y="229" font-size="13">• Bronchospasm → bronchodilator</text>
+      <text x="50" y="251" font-size="13">• Small ETT, water in circuit</text>
+      <text x="430" y="185" font-size="13">• Pneumothorax → listen, check CXR/US</text>
+      <text x="430" y="207" font-size="13">• Mainstem intubation → check depth</text>
+      <text x="430" y="229" font-size="13">• Edema, ARDS, atelectasis</text>
+      <text x="430" y="251" font-size="13">• Abdominal distension, auto-PEEP, chest wall</text>
+      <text x="40" y="288" font-size="12" fill="#9fb1b6" class="mono">Sudden + hypotension + unilateral breath sounds → think tension pneumothorax. Call now.</text>
+    </svg>
+  </div>
+
+  <h3>Mechanics calculator</h3>
+  <div class="card">
+    <div class="form">
+      <label class="f">Vt (mL) <input type="number" id="mVt" value="420"></label>
+      <label class="f">PEEP <input type="number" id="mPeep" value="8"></label>
+      <label class="f">Ppeak <input type="number" id="mPk" value="34"></label>
+      <label class="f">Pplat <input type="number" id="mPl" value="26"></label>
+      <label class="f">Flow (L/min) <input type="number" id="mFl" value="60"></label>
+    </div>
+    <div class="kpis" id="mechOut"></div>
+    <div class="out" id="mechTxt"></div>
+    <p class="muted" style="font-size:12px">Static compliance = Vt ÷ (Pplat − PEEP). Resistance = (Ppeak − Pplat) ÷ flow (L/s); valid in VC with constant (square) flow. Read Pplat on a relaxed patient.</p>
+  </div>
+
+  <div class="card gem"><div class="gl">Clinical gem</div>
+    <p style="margin:4px 0 0">Trend the <b>gap</b>. If Ppeak jumps from 28 to 40 and Pplat stays at 22, the problem lives in the tube or airways — reach for the suction catheter before the CXR.</p>
+  </div>
+</section>
+
+<!-- ============ 5 ABG ============ -->
+<section class="panel" id="abg" data-title="ABG → Knob" data-n="05">
+  <h2>Module 5 · From ABG to vent change</h2>
+  <div class="modes"><span class="tag ste">STE80</span><span class="tag int">Interactive</span><span class="tag dia">Diagram</span></div>
+
+  <div class="card">
+    <h3 style="margin-top:0">ABG + vent interpreter</h3>
+    <div class="form">
+      <label class="f">pH <input type="number" step="0.01" id="aPH" value="7.28"></label>
+      <label class="f">PaCO₂ <input type="number" id="aCO2" value="55"></label>
+      <label class="f">HCO₃⁻ <input type="number" id="aHCO3" value="25"></label>
+      <label class="f">PaO₂ <input type="number" id="aPO2" value="68"></label>
+      <label class="f">FiO₂ % <input type="number" id="aFi" value="50"></label>
+      <label class="f">PEEP <input type="number" id="aPeep" value="8"></label>
+      <label class="f">Set RR <input type="number" id="aRR" value="16"></label>
+      <label class="f">Target PaCO₂ <input type="number" id="aTgt" value="45"></label>
+    </div>
+    <div class="kpis" id="abgKpi"></div>
+    <div class="out" id="abgOut"></div>
+    <p class="muted" style="font-size:12px">New RR ≈ current RR × (current PaCO₂ ÷ target PaCO₂). This assumes Vt and dead space stay the same. It is an estimate — recheck the gas. Severity bands follow the Berlin definition (needs PEEP ≥5 and a fitting clinical picture). Educational tool, not a diagnosis.</p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Which knob? — quick map</h3>
+    <div class="tw"><table>
+      <tr><th>Problem</th><th>First move</th><th>Then</th></tr>
+      <tr><td>PaCO₂ high, pH low</td><td>↑ RR</td><td>↑ Vt only if Pplat/ΔP allow. Check for auto-PEEP before raising RR in obstructive disease.</td></tr>
+      <tr><td>PaCO₂ low, pH high</td><td>↓ RR (if set rate is driving it)</td><td>If patient is over-breathing: treat pain, anxiety, fever, acidosis cause.</td></tr>
+      <tr><td>PaO₂ low</td><td>↑ FiO₂ and/or ↑ PEEP (table)</td><td>Suction, position, check tube, treat cause. Consider escalation ladder.</td></tr>
+      <tr><td>PaO₂ high, FiO₂ &gt;0.4</td><td>↓ FiO₂ first</td><td>Then ↓ PEEP in small steps once FiO₂ is low and stable.</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card gem"><div class="gl">Clinical gem</div>
+    <p style="margin:4px 0 0"><b>Wean FiO₂ before PEEP.</b> Dropping PEEP too early can collapse the lung you worked hard to open. Re-opening takes much longer than closing.</p>
+  </div>
+</section>
+
+<!-- ============ 6 WAVEFORMS ============ -->
+<section class="panel" id="wave" data-title="Waveforms" data-n="06">
+  <h2>Module 6 · Reading the waveforms</h2>
+  <div class="modes"><span class="tag ste">STE80</span><span class="tag ani">Animated</span><span class="tag int">Interactive</span></div>
+  <p class="lead">The screen talks before the alarm sounds. Pick a pattern. Watch the animation. Match it to your patient.</p>
+  <div class="seg" id="wavSel"></div>
+  <canvas id="wavCanvas" width="1000" height="420" aria-label="Animated abnormal waveform pattern"></canvas>
+  <div class="legend" style="margin-top:6px"><span><i style="background:#e0b44c"></i>Pressure</span><span><i style="background:#2bb3a6"></i>Flow</span><span><i style="background:#d9556b"></i>Volume</span></div>
+  <div class="grid g3" id="wavInfo" style="margin-top:10px"></div>
+  <div class="card gem"><div class="gl">Clinical gem</div>
+    <p style="margin:4px 0 0">Look at the <b>expiratory flow</b> first. If it does not reach zero before the next breath, air is trapped. The PEEP display will not show it — only an expiratory hold will.</p>
+  </div>
+</section>
+
+<!-- ============ 7 ALARMS ============ -->
+<section class="panel" id="alarm" data-title="Alarms + DOPES" data-n="07">
+  <h2>Module 7 · Alarms, crashes and DOPES</h2>
+  <div class="modes"><span class="tag ste">STE80</span><span class="tag dia">Diagram</span></div>
+
+  <div class="card warnbox">
+    <h3 style="margin-top:0">Patient crashing on the vent? Do this first.</h3>
+    <ol class="ste">
+      <li><b>Disconnect</b> from the vent.</li>
+      <li><b>Bag</b> with 100% O₂ (PEEP valve on). Bag slowly — 8–10 breaths/min.</li>
+      <li><b>Call</b> RT and the provider.</li>
+      <li>Work through <b>DOPES</b>.</li>
+    </ol>
+    <p class="muted" style="margin-bottom:0">If bagging is easy and the patient improves → the vent or circuit is the problem. If bagging is hard → the patient or tube is the problem.</p>
+  </div>
+
+  <h3>DOPES — swimlane</h3>
+  <div class="card">
+    <svg class="dia" viewBox="0 0 760 380" role="img" aria-label="DOPES mnemonic: Displacement, Obstruction, Pneumothorax, Equipment, Stacking">
+      <g font-size="13">
+        <rect x="0" y="0" width="760" height="380" fill="none"/>
+        <g transform="translate(0,6)">
+          <rect x="6" y="0" width="70" height="66" rx="10" fill="#b8475a"/><text x="41" y="42" text-anchor="middle" font-size="28" font-weight="700" fill="#fff">D</text>
+          <text x="92" y="22" font-weight="700">Displacement</text><text x="92" y="42" fill="#9fb1b6">Check ETT depth at lip/teeth vs last charted. EtCO₂ waveform lost?</text><text x="92" y="60" fill="#9fb1b6">→ Reconfirm placement. Prepare to reintubate.</text>
+        </g>
+        <g transform="translate(0,80)">
+          <rect x="6" y="0" width="70" height="66" rx="10" fill="#b8475a"/><text x="41" y="42" text-anchor="middle" font-size="28" font-weight="700" fill="#fff">O</text>
+          <text x="92" y="22" font-weight="700">Obstruction</text><text x="92" y="42" fill="#9fb1b6">Pass a suction catheter. Kink? Biting? Mucus plug?</text><text x="92" y="60" fill="#9fb1b6">→ Suction, bite block, sedation as ordered.</text>
+        </g>
+        <g transform="translate(0,154)">
+          <rect x="6" y="0" width="70" height="66" rx="10" fill="#b8475a"/><text x="41" y="42" text-anchor="middle" font-size="28" font-weight="700" fill="#fff">P</text>
+          <text x="92" y="22" font-weight="700">Pneumothorax</text><text x="92" y="42" fill="#9fb1b6">Unequal breath sounds, ↑ pressures, ↓ BP, tracheal shift (late).</text><text x="92" y="60" fill="#9fb1b6">→ Call provider now. Needle/chest tube kit to bedside.</text>
+        </g>
+        <g transform="translate(0,228)">
+          <rect x="6" y="0" width="70" height="66" rx="10" fill="#b8475a"/><text x="41" y="42" text-anchor="middle" font-size="28" font-weight="700" fill="#fff">E</text>
+          <text x="92" y="22" font-weight="700">Equipment</text><text x="92" y="42" fill="#9fb1b6">Circuit disconnect, O₂ source, vent failure, cuff leak.</text><text x="92" y="60" fill="#9fb1b6">→ Bag the patient. RT swaps the vent or circuit.</text>
+        </g>
+        <g transform="translate(0,302)">
+          <rect x="6" y="0" width="70" height="66" rx="10" fill="#b8475a"/><text x="41" y="42" text-anchor="middle" font-size="28" font-weight="700" fill="#fff">S</text>
+          <text x="92" y="22" font-weight="700">Stacking (auto-PEEP)</text><text x="92" y="42" fill="#9fb1b6">Asthma/COPD, high RR. Low BP. Expiratory flow not reaching zero.</text><text x="92" y="60" fill="#9fb1b6">→ Disconnect briefly, press on chest to exhale. Lower RR after.</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <h3>Alarm table</h3>
+  <div class="card tw">
+    <table>
+      <tr><th>Alarm</th><th>Common causes</th><th>Your first actions</th></tr>
+      <tr><td><b>High pressure</b></td><td>Secretions, biting, kink, bronchospasm, coughing, dyssynchrony, pneumothorax, mainstem</td><td>Look at patient. Suction. Check tube. Insp hold (Module 4). Listen to both sides.</td></tr>
+      <tr><td><b>Low pressure / disconnect</b></td><td>Circuit off, cuff leak, tube dislodged, chest tube air leak</td><td>Follow the circuit from patient to vent. Check cuff. Check tube depth.</td></tr>
+      <tr><td><b>Low exhaled Vt / low VE</b></td><td>Leak, ↓ compliance in PC, patient tiring on PSV, apnea</td><td>Check leaks. Check sedation. Increase support if needed and notify.</td></tr>
+      <tr><td><b>High RR / high VE</b></td><td>Pain, anxiety, fever, acidosis, hypoxia, auto-trigger from leak or cardiac oscillation</td><td>Assess patient first. Check gas. Treat cause; do not just sedate.</td></tr>
+      <tr><td><b>Apnea</b></td><td>Over-sedation, neuro change, PSV with no backup</td><td>Stimulate. Switch to AC as ordered. Neuro check.</td></tr>
+      <tr><td><b>Low SpO₂</b></td><td>Probe, secretions, derecruitment after suction/disconnect, PE, pneumothorax</td><td>Check probe and waveform. Suction. ↑ FiO₂. Then hunt the cause.</td></tr>
+    </table>
+  </div>
+
+  <div class="card gem"><div class="gl">Clinical gem</div>
+    <p style="margin:4px 0 0">Never silence an alarm you have not explained. <b>Look at the patient, then the vent, then the numbers.</b></p>
+  </div>
+</section>
+
+<!-- ============ 8 ARDS ============ -->
+<section class="panel" id="ards" data-title="ARDS + Rescue" data-n="08">
+  <h2>Module 8 · ARDS and the rescue ladder</h2>
+  <div class="modes"><span class="tag ste">STE80</span><span class="tag dia">Diagram</span></div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Recognize it</h3>
+    <ul class="ste">
+      <li>Onset within 1 week of a known trigger (pneumonia, sepsis, aspiration, trauma, pancreatitis, transfusion).</li>
+      <li>Bilateral opacities not fully explained by effusion, collapse or nodules.</li>
+      <li>Not fully explained by heart failure or fluid overload.</li>
+      <li>Berlin severity on PEEP ≥5: <span class="pill">Mild P/F 201–300</span><span class="pill">Moderate 101–200</span><span class="pill">Severe ≤100</span> <span class="badge b-g">GUIDELINE</span></li>
+    </ul>
+    <p class="muted" style="font-size:13px;margin-bottom:0">The 2023 global definition widens this: it allows SpO₂/FiO₂ ≤315 (when SpO₂ ≤97%), high-flow nasal oxygen patients, and ultrasound for imaging.</p>
+  </div>
+
+  <h3>Escalation ladder</h3>
+  <div class="card">
+    <div class="ladder">
+      <div class="rung"><div class="dot"><b>1</b><span></span></div><div class="body"><b>Lung-protective baseline</b> — Vt 6 mL/kg PBW, Pplat ≤30, PEEP by table, treat the cause. Conservative fluids once shock resolves. <span class="badge b-g">GUIDELINE</span></div></div>
+      <div class="rung"><div class="dot"><b>2</b><span></span></div><div class="body"><b>Optimize PEEP + sync</b> — higher PEEP in moderate–severe ARDS (no prolonged recruitment maneuvers). Fix dyssynchrony; deepen sedation if needed. <span class="badge b-g">GUIDELINE</span> ATS 2024</div></div>
+      <div class="rung gold"><div class="dot"><b>3</b><span></span></div><div class="body"><b>Prone positioning</b> — P/F &lt;150 on FiO₂ ≥0.6 and PEEP ≥5. Sessions of at least 12 h (PROSEVA used ~16 h/day). Start early. <span class="badge b-g">GUIDELINE</span></div></div>
+      <div class="rung gold"><div class="dot"><b>4</b><span></span></div><div class="body"><b>Neuromuscular blockade</b> — suggested in early severe ARDS. Requires deep sedation first; use train-of-four per protocol. <span class="badge b-g">GUIDELINE</span> conditional</div></div>
+      <div class="rung gold"><div class="dot"><b>5</b><span></span></div><div class="body"><b>Adjuncts</b> — corticosteroids are suggested in ARDS (ATS 2024). Inhaled pulmonary vasodilators (iNO, epoprostenol) may buy time but have not shown survival benefit. <span class="badge b-v">VERIFY LOCAL</span></div></div>
+      <div class="rung hot"><div class="dot"><b>6</b><span></span></div><div class="body"><b>VV-ECMO referral</b> — selected severe ARDS that fails the steps above. Call early; transfer takes time. <span class="badge b-g">GUIDELINE</span> conditional</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Prone safety checklist</h3>
+    <div id="proneList"></div>
+    <div class="result r-warn" id="proneRes">0 / 0 complete</div>
+    <p class="muted" style="font-size:12px">Teaching checklist. Follow your unit's prone policy and team roles. Nothing is saved.</p>
+  </div>
+
+  <div class="card gem"><div class="gl">Clinical gem</div>
+    <p style="margin:4px 0 0">Prone is not a last resort. It works best <b>early</b> (within the first 36 hours of severe ARDS in PROSEVA). The first proning is the hardest — rehearse roles before you turn.</p>
+  </div>
+</section>
+
+<!-- ============ 9 LIBERATION ============ -->
+<section class="panel" id="lib" data-title="Liberation" data-n="09">
+  <h2>Module 9 · Liberation: SAT, SBT and extubation</h2>
+  <div class="modes"><span class="tag ste">STE80</span><span class="tag dia">Diagram</span><span class="tag int">Interactive</span></div>
+
+  <p class="lead">Every day, ask: <b>"Can this patient come off today?"</b> Pair the sedation holiday (SAT) with the breathing trial (SBT). <span class="badge b-g">GUIDELINE</span></p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Daily timeline</h3>
+    <svg class="dia" viewBox="0 0 760 140" role="img" aria-label="Daily liberation timeline: SAT screen, SAT, SBT screen, SBT, extubation decision">
+      <line x1="40" y1="60" x2="720" y2="60" stroke="#28393f" stroke-width="4"/>
+      <g font-size="13" text-anchor="middle">
+        <circle cx="60" cy="60" r="14" fill="#2bb3a6"/><text x="60" y="65" font-size="11" fill="#06110f" class="mono" font-weight="700">1</text><text x="60" y="100">SAT screen</text>
+        <circle cx="210" cy="60" r="14" fill="#2bb3a6"/><text x="210" y="65" font-size="11" fill="#06110f" class="mono" font-weight="700">2</text><text x="210" y="100">Sedation off/↓</text>
+        <circle cx="360" cy="60" r="14" fill="#e0b44c"/><text x="360" y="65" font-size="11" fill="#06110f" class="mono" font-weight="700">3</text><text x="360" y="100">SBT screen</text>
+        <circle cx="510" cy="60" r="14" fill="#e0b44c"/><text x="510" y="65" font-size="11" fill="#06110f" class="mono" font-weight="700">4</text><text x="510" y="100">SBT 30–120 min</text>
+        <circle cx="680" cy="60" r="14" fill="#4fbf7a"/><text x="680" y="65" font-size="11" fill="#06110f" class="mono" font-weight="700">5</text><text x="680" y="100">Extubation call</text>
+        <text x="380" y="130" fill="#9fb1b6" font-size="12">Fail any step → return to rest settings, find the reason, try again tomorrow.</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="margin-top:0">SBT readiness screen</h3>
+      <div id="sbtList"></div>
+      <div class="result r-warn" id="sbtRes">Check every item</div>
+      <p class="muted" style="font-size:12px">Typical thresholds <span class="badge b-v">VERIFY LOCAL</span>. Your protocol may differ.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">RSBI (rapid shallow breathing index)</h3>
+      <p>Measure on minimal support (CPAP/PS low) for about 1 minute.</p>
+      <div class="form">
+        <label class="f">RR /min <input type="number" id="rsRR" value="24"></label>
+        <label class="f">Spont Vt mL <input type="number" id="rsVt" value="380"></label>
+      </div>
+      <div class="result" id="rsOut"></div>
+      <p class="muted" style="font-size:12px">RSBI = RR ÷ Vt (L). &lt;105 favors success (Yang &amp; Tobin). One data point — not a stand-alone decision.</p>
+      <h4>SBT failure signs — stop the trial</h4>
+      <ul class="ste">
+        <li>RR &gt;35 for more than 5 minutes</li>
+        <li>SpO₂ &lt;90%</li>
+        <li>HR &gt;140 or a sustained 20% change</li>
+        <li>SBP &gt;180 or &lt;90</li>
+        <li>New agitation, diaphoresis, anxiety, accessory muscle use, paradoxical breathing</li>
+        <li>New arrhythmia or ischemia signs</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Passed the SBT. Now ask: can they protect the airway?</h3>
+    <div class="grid g3">
+      <div><h4>Mental status</h4><p>Awake. Follows simple commands. <span class="lens-inline muted">(Neuro: see Unit Lens.)</span></p></div>
+      <div><h4>Cough + secretions</h4><p>Strong cough on suction. Secretions manageable — suction need about every 2 h or less.</p></div>
+      <div><h4>Upper airway</h4><p>High risk for stridor (long intubation, traumatic intubation, female, large ETT)? Do a <b>cuff leak test</b>. Low leak → ask about steroids ≥4 h before extubation.</p></div>
+    </div>
+    <div class="chain">Extubation → high-risk patient? → plan HFNC or NIV right after (per order) → reassess at 1 h · <a href="#niv">NIV settings: Module 11</a></div>
+  </div>
+
+  <div class="card gem"><div class="gl">Clinical gem — ABCDEF bundle</div>
+    <p style="margin:4px 0 0"><b>A</b>ssess pain · <b>B</b>oth SAT + SBT · <b>C</b>hoice of sedation (light, non-benzo when possible) · <b>D</b>elirium check · <b>E</b>arly mobility · <b>F</b>amily engaged. Lighter sedation → earlier liberation. <span class="badge b-g">GUIDELINE</span> SCCM PADIS</p>
+  </div>
+</section>
+
+<!-- ============ 10 UNIT LENS ============ -->
+<section class="panel" id="units" data-title="Unit Lens" data-n="10">
+  <h2>Module 10 · Same vent, different unit</h2>
+  <div class="modes"><span class="tag ste">STE80</span><span class="tag dia">Diagram</span></div>
+  <p class="lead">The physics do not change. The priorities do. Use the Unit Lens at the top to focus this page.</p>
+
+  <div class="card unitbox lens" data-unit="cvicu">
+    <div class="unitlabel">CVICU · Post-cardiac surgery</div>
+    <h3 style="margin-top:6px">Goal: safe, early extubation</h3>
+    <ul class="ste">
+      <li>Most uncomplicated cases follow a fast-track pathway. Many programs aim for extubation within about 6 hours. Ventilation &gt;24 h is a tracked STS quality outcome. <span class="badge b-v">VERIFY LOCAL</span></li>
+      <li>Typical readiness checklist: awake and following commands, normothermic, hemodynamically stable on low/stable support, acceptable chest tube output, no rising lactate, acceptable ABG on low FiO₂/PEEP. <span class="badge b-v">VERIFY LOCAL</span></li>
+      <li>Rewarming raises CO₂ production. Expect PaCO₂ to climb as the patient warms and shivers. Recheck the gas.</li>
+    </ul>
+    <h4>Heart–lung priorities</h4>
+    <div class="chain ox">RV dysfunction / pulmonary HTN → avoid hypoxia + hypercapnia + acidosis → each one raises PVR</div>
+    <div class="chain">LV dysfunction → positive pressure lowers LV afterload → BP may fall at extubation as LV loses this support</div>
+    <ul class="ste">
+      <li>Avoid excessive PEEP and overdistension in RV failure — both raise RV afterload.</li>
+      <li>After extubation, watch for low cardiac output, pulmonary edema, and phrenic nerve injury (elevated hemidiaphragm, weak cough).</li>
+      <li>Atelectasis is common after bypass and sternotomy. Use incentive spirometry, splinted cough, early mobility.</li>
+    </ul>
+    <h4>On ECMO or MCS</h4>
+    <ul class="ste">
+      <li>On VA-ECMO, the vent often sits on "rest" settings. Watch for pulmonary edema and LV distension (rising PA pressures, pink frothy secretions).</li>
+      <li>VV-ECMO lung rest (ELSO): Pplat ≤25, PEEP ≥10, low RR, FiO₂ 0.3–0.5. <span class="badge b-g">GUIDELINE</span> <span class="badge b-v">VERIFY LOCAL</span></li>
+      <li>On VA-ECMO with native ejection: draw right radial ABG to check upper-body oxygenation (differential hypoxemia).</li>
+    </ul>
+  </div>
+
+  <div class="card unitbox lens" data-unit="micu">
+    <div class="unitlabel">MICU · Medical ICU</div>
+    <h3 style="margin-top:6px">Goal: protect the lung while you treat the cause</h3>
+    <ul class="ste">
+      <li><b>Sepsis / pneumonia / ARDS:</b> Vt 6 mL/kg PBW, Pplat ≤30, PEEP by table. Accept pH ≥7.30 and SpO₂ 88–95%. <span class="badge b-g">GUIDELINE</span></li>
+      <li><b>Metabolic acidosis (DKA, sepsis):</b> the patient was compensating with a huge minute ventilation before intubation. Match it right after intubation — a "normal" RR of 14 can crash the pH. Get an ABG within 30 min.</li>
+      <li><b>Asthma / COPD:</b> low RR, short Ti, long expiration (I:E 1:3–1:5), higher inspiratory flow. Accept higher PaCO₂ (permissive hypercapnia) if pH is safe. Check auto-PEEP with an expiratory hold.</li>
+      <li><b>Massive PE / RV failure:</b> intubation is high-risk. Positive pressure can cause arrest. Avoid hypercapnia and high pressures.</li>
+    </ul>
+    <div class="chain gold">Obstruction → long exhale needed → high RR shortens exhale → trapping → auto-PEEP → BP ↓</div>
+  </div>
+
+  <div class="card unitbox lens" data-unit="neuro">
+    <div class="unitlabel">Neuro ICU · Brain injury, stroke, SAH, TBI</div>
+    <h3 style="margin-top:6px">Goal: protect the brain — CO₂ is a brain drug</h3>
+    <div class="chain">PaCO₂ ↓ → cerebral vasoconstriction → CBF ↓ → ICP ↓ … but ischemia risk ↑</div>
+    <div class="chain ox">PaCO₂ ↑ → cerebral vasodilation → CBV ↑ → ICP ↑</div>
+    <ul class="ste">
+      <li>Target normocapnia: PaCO₂ 35–45 mmHg. Avoid hypoxia: PaO₂ &lt;60 or SpO₂ &lt;90 worsens outcome. Avoid hyperoxia too. <span class="badge b-g">GUIDELINE</span></li>
+      <li>Do not hyperventilate prophylactically (PaCO₂ ≤25 is not recommended in TBI). <span class="badge b-g">GUIDELINE</span> BTF</li>
+      <li>Brief hyperventilation is a <b>bridge</b> for signs of herniation only, until definitive treatment. Use EtCO₂ trend and an ABG to confirm.</li>
+      <li>PEEP is usually safe for ICP if MAP and CPP hold. Raise it in steps and watch ICP, MAP and CPP.</li>
+      <li>HOB 30°, head midline, ETT ties not compressing the neck veins.</li>
+      <li>Suctioning and coughing spike ICP. Pre-oxygenate, keep passes short, give ordered sedation/bolus first if ICP is labile.</li>
+      <li>Extubation is harder: low GCS alone does not always mean failure, but weak cough, poor swallow and heavy secretions predict reintubation. Early tracheostomy discussion is common. <span class="badge b-v">VERIFY LOCAL</span></li>
+    </ul>
+  </div>
+
+  <div class="card unitbox lens" data-unit="all">
+    <div class="unitlabel">Trauma / burn (brief)</div>
+    <ul class="ste" style="margin-bottom:0">
+      <li>Chest trauma: watch for delayed pneumothorax after starting positive pressure, especially with rib fractures.</li>
+      <li>Burns / abdominal compartment: high Pplat may come from a stiff chest wall or abdomen, not the lung. Report bladder pressure trends.</li>
+      <li>Inhalation injury: airway edema peaks after 24–48 h. Do not extubate early without a provider airway plan.</li>
+    </ul>
+  </div>
+
+  <div class="card gem"><div class="gl">Clinical gem</div>
+    <p style="margin:4px 0 0">Same ABG, three different answers. PaCO₂ 50 with pH 7.32: <b>MICU ARDS</b> — acceptable. <b>Neuro ICU</b> with ↑ICP — dangerous, raise RR. <b>CVICU</b> with RV failure — fix it, PVR is climbing.</p>
+  </div>
+</section>
+
+<!-- ============ 11 NIV ============ -->
+<section class="panel" id="niv" data-title="NIV: CPAP vs BiPAP" data-n="11">
+  <h2>Module 11 · NIV at the bedside — CPAP vs BiPAP</h2>
+  <div class="modes"><span class="tag ste">STE80</span><span class="tag dia">Diagram</span><span class="tag int">Interactive</span></div>
+
+  <p class="lead">Non-invasive ventilation (NIV) gives positive pressure through a <b>mask</b>, not a tube. Pick the mode by the problem. <b>Oxygen problem → CPAP. Carbon dioxide problem → BiPAP.</b> Settings below are starting points only — follow provider orders and local protocol. <span class="badge b-v">VERIFY LOCAL</span></p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Step 1 · Choose the mode</h3>
+    <div class="tw"><table>
+      <tr><th></th><th>CPAP</th><th>BiPAP (bilevel)</th></tr>
+      <tr><td><b>What it does</b></td><td>One steady pressure. Keeps alveoli open, like PEEP. Patient does all the breathing work.</td><td>Two pressures: higher on breath in (IPAP), lower on breath out (EPAP). The gap helps move air — and CO₂.</td></tr>
+      <tr><td><b>Best for</b></td><td>Pure hypoxemic failure — classic example: cardiogenic pulmonary edema.</td><td>Ventilatory failure with CO₂ retention — classic example: COPD exacerbation with respiratory acidosis.</td></tr>
+      <tr><td><b>Main knob effect</b></td><td>Oxygenation (recruitment + FiO₂)</td><td>IPAP–EPAP gap = ventilation / CO₂ clearance; EPAP + FiO₂ = oxygenation</td></tr>
+      <tr><td><b>Think</b></td><td>"Open the lung."</td><td>"Open the lung <i>and</i> help blow off CO₂."</td></tr>
+    </table></div>
+    <div class="chain">Low O₂, CO₂ fine → CPAP &nbsp;·&nbsp; High CO₂, acid pH → BiPAP &nbsp;·&nbsp; Both bad → BiPAP, and watch closely</div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="margin-top:0">Step 2 · Starting settings (adult, BiPAP)</h3>
+      <div class="kpis">
+        <div class="kpi"><div class="k">IPAP</div><div class="v">10–12</div></div>
+        <div class="kpi"><div class="k">EPAP</div><div class="v">4–5</div></div>
+        <div class="kpi"><div class="k">Backup rate</div><div class="v">~12</div></div>
+        <div class="kpi"><div class="k">FiO₂</div><div class="v">40–60%</div></div>
+      </div>
+      <p class="muted" style="font-size:13px">Pressures in cmH₂O. <span class="badge b-p">TYPICAL</span> Start low, let the patient settle into the mask, then titrate. For CPAP, start around 5–10 cmH₂O per order and titrate to oxygenation and comfort. <span class="badge b-v">VERIFY LOCAL</span></p>
+      <div class="chain gold">Pressure support (PS) = IPAP − EPAP &nbsp;·&nbsp; e.g. 12 − 5 = 7 cmH₂O of help per breath</div>
+      <p style="margin-bottom:0">The <b>gap</b> is the help. Raise IPAP alone and the gap widens. Raise IPAP and EPAP together and the gap stays the same — only the baseline pressure rose.</p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Try it · Pressure-support math</h3>
+      <p>Move IPAP and EPAP. Watch what the gap does — that gap is your CO₂ knob.</p>
+      <div class="form">
+        <label class="f">IPAP cmH₂O <input type="range" id="nivIpap" min="6" max="25" value="12"><span id="nivIpapV"></span></label>
+        <label class="f">EPAP cmH₂O <input type="range" id="nivEpap" min="3" max="15" value="5"><span id="nivEpapV"></span></label>
+      </div>
+      <div class="kpis" id="nivOut"></div>
+      <div class="out" id="nivTxt"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Step 3 · Titrate to the blood gas</h3>
+    <div class="tw"><table>
+      <tr><th>Problem on reassessment</th><th>Move</th><th>Why</th></tr>
+      <tr><td>CO₂ still high / pH still low</td><td><b>↑ IPAP</b> in small steps</td><td>Widens PS → bigger tidal volumes → more CO₂ cleared</td></tr>
+      <tr><td>O₂ still low</td><td><b>↑ EPAP and/or ↑ FiO₂</b></td><td>EPAP recruits alveoli (PEEP effect); FiO₂ raises the gradient</td></tr>
+      <tr><td>Mask leak, patient fighting</td><td>Refit mask, check size/straps, coach breathing</td><td>Leak steals pressure and synchrony. Comfort is a setting too.</td></tr>
+      <tr><td>Belly distending, nausea</td><td>Check peak pressure; sit patient up; notify provider</td><td>Air is going to the stomach, not just the lung</td></tr>
+    </table></div>
+    <div class="chain ox">Keep peak pressure below ~20–25 cmH₂O — higher pressures push air into the stomach (gastric insufflation) and raise aspiration risk.</div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card warnbox">
+      <h3 style="margin-top:0">Do not start — or stop and escalate</h3>
+      <ul class="ste" style="margin-bottom:0">
+        <li>Cannot protect the airway</li>
+        <li>Facial trauma, burns, or anatomy that prevents a mask seal</li>
+        <li>Vomiting or high aspiration risk <span class="badge b-p">STANDARD CAUTION</span></li>
+        <li>Altered mentation / agitation that prevents cooperation <span class="badge b-p">STANDARD CAUTION</span></li>
+        <li>Hemodynamic instability <span class="badge b-p">STANDARD CAUTION</span></li>
+        <li>Copious secretions the patient cannot clear <span class="badge b-p">STANDARD CAUTION</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Step 4 · Reassess — NIV is a trial</h3>
+      <ul class="ste">
+        <li>Watch work of breathing, RR, SpO₂, mentation, and mask tolerance continuously at first.</li>
+        <li>Repeat the <b>ABG in 30–60 minutes</b>. pH and CO₂ should be moving the right way.</li>
+        <li>Improving → continue, wean FiO₂ first, then pressures as tolerated.</li>
+        <li>Not improving, tiring, more acidotic, or mentation slipping → <b>prepare to intubate</b>.</li>
+      </ul>
+      <div class="chain ox" style="margin-bottom:0">The danger of NIV is not starting it. It is staying on it too long. Do not let NIV delay a needed intubation.</div>
+    </div>
+  </div>
+
+  <div class="card unitbox lens" data-unit="cvicu">
+    <div class="unitlabel">CVICU · Where NIV earns its keep</div>
+    <ul class="ste" style="margin-bottom:0">
+      <li><b>Cardiogenic pulmonary edema</b> — CPAP recruits flooded alveoli and lowers LV afterload/preload. Often the fastest win on this page (Module 1 heart–lung chains).</li>
+      <li><b>Extubation bridge</b> — high-risk patients may go straight to NIV after extubation per order (Module 9). Reassess at 1 hour; a failing bridge is a reintubation decision, not a wait-and-see.</li>
+      <li><b>Watch the RV</b> — positive pressure still raises intrathoracic pressure. In RV failure, escalating EPAP/pressures can drop venous return. Trend BP with every change.</li>
+      <li>Post-sternotomy: mask pressure sits on the face, not the chest — but coughing against a tight mask still hurts. Splint, coach, time analgesia.</li>
+    </ul>
+  </div>
+
+  <div class="card gem"><div class="gl">Watch · 1 minute</div>
+    <p style="margin:4px 0 8px"><b>Bedside NIV settings made easy</b> — a short reel walking through mode choice, starting pressures, and titration. Credit: Life-in-ICU (Dr. Archana Sinha).</p>
+    <a class="btn primary" style="display:inline-block;text-decoration:none" href="https://facebook.com/reel/1180890464630754/" target="_blank" rel="noopener">▶ Watch the reel</a>
+    <p class="muted" style="font-size:12px;margin-bottom:0">External link. Educational summary above is in our own words; settings are starting points per order/protocol.</p>
+  </div>
+
+  <div class="card gem"><div class="gl">Clinical gem</div>
+    <p style="margin:4px 0 0"><b>IPAP blows off CO₂. EPAP brings in O₂.</b> If you remember which pressure does which job, you can titrate NIV from any blood gas.</p>
+  </div>
+</section>
+
+<!-- ============ 12 GEMS ============ -->
+<section class="panel" id="gems" data-title="Clinical Gems" data-n="12">
+  <h2>Clinical gems &amp; mantras</h2>
+  <div class="modes"><span class="tag ste">STE80</span></div>
+  <div class="grid g2" id="gemGrid"></div>
+</section>
+
+<!-- ============ 13 QUIZ ============ -->
+<section class="panel" id="quiz" data-title="Quiz" data-n="13">
+  <h2>Knowledge check</h2>
+  <div class="modes"><span class="tag int">Interactive</span></div>
+  <p class="muted">Questions follow the Unit Lens. Choose "All units" to see every question. Tap an answer to see the rationale.</p>
+  <div class="score" id="qScore"></div>
+  <div class="noprint"><button class="btn" id="qReset">↺ Reset quiz</button></div>
+  <div id="qList"></div>
+</section>
+
+<!-- ============ 14 QUICK CARD ============ -->
+<section class="panel" id="card" data-title="Quick Card" data-n="14">
+  <h2>Quick card</h2>
+  <div class="noprint" style="margin-bottom:8px"><button class="btn primary" onclick="window.print()">⎙ Print this card</button></div>
+  <div class="grid g2">
+    <div class="card"><h4 style="margin-top:0">Lung-protective core</h4>
+      <ul class="ste"><li>Vt 6 mL/kg PBW (4–8)</li><li>Pplat ≤30 · ΔP ideally ≤15</li><li>SpO₂ 88–95% in ARDS</li><li>pH ≥7.30 acceptable in ARDS</li><li>Wean FiO₂ before PEEP</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">Knobs</h4>
+      <ul class="ste"><li>O₂ low → FiO₂ / PEEP</li><li>CO₂ high → RR (then Vt)</li><li>New RR ≈ RR × PaCO₂ ÷ target</li><li>P/F = PaO₂ ÷ FiO₂</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">High peak alarm</h4>
+      <ul class="ste"><li>Insp hold → Pplat</li><li>Normal Pplat → resistance (suction, kink, bronchospasm)</li><li>High Pplat → compliance (PTX, mainstem, edema, auto-PEEP)</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">Crash</h4>
+      <ul class="ste"><li>Disconnect · bag 100% · call</li><li><b>D</b>isplacement · <b>O</b>bstruction · <b>P</b>neumothorax · <b>E</b>quipment · <b>S</b>tacking</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">SBT fail</h4>
+      <ul class="ste"><li>RR &gt;35 · SpO₂ &lt;90</li><li>HR &gt;140 / 20% change</li><li>SBP &gt;180 or &lt;90</li><li>Distress, diaphoresis</li><li>RSBI &lt;105 favors success</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">NIV (Module 11)</h4>
+      <ul class="ste"><li>O₂ problem → CPAP · CO₂ problem → BiPAP</li><li>Start BiPAP: IPAP 10–12 · EPAP 4–5 · backup ~12 · FiO₂ 40–60%</li><li>PS = IPAP − EPAP · ↑IPAP clears CO₂ · ↑EPAP/FiO₂ oxygenates</li><li>Peak &lt;20–25 · repeat ABG 30–60 min · failing = prepare to intubate</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">Unit priorities</h4>
+      <ul class="ste"><li><b>CVICU</b>: early extubation; protect the RV (no hypoxia/hypercapnia/acidosis)</li><li><b>MICU</b>: match pre-intubation VE in acidosis; long exhale in obstruction</li><li><b>Neuro</b>: PaCO₂ 35–45; no prophylactic hyperventilation</li></ul></div>
+  </div>
+  <p class="muted" style="font-size:12px">Educational summary. Verify against local protocol and provider orders.</p>
+</section>
+
+<!-- ============ 15 SOURCES ============ -->
+<section class="panel" id="src" data-title="Sources" data-n="15">
+  <h2>Sources</h2>
+  <div class="card">
+    <ol class="ste" style="font-size:14px">
+      <li>ARDS Network. Ventilation with lower tidal volumes as compared with traditional tidal volumes for ALI and ARDS. <i>N Engl J Med</i> 2000;342:1301–8. (PBW formula, Vt 6 mL/kg, Pplat ≤30, PEEP/FiO₂ table — NHLBI ARDS Network protocol card.)</li>
+      <li>Qadir N, et al. An update on management of adult patients with ARDS: an official ATS clinical practice guideline. <i>Am J Respir Crit Care Med</i> 2024;209:24–36. (Corticosteroids, VV-ECMO, NMB in early severe ARDS, higher PEEP without prolonged recruitment maneuvers.)</li>
+      <li>Fan E, et al. ATS/ESICM/SCCM clinical practice guideline: mechanical ventilation in adult ARDS. <i>Am J Respir Crit Care Med</i> 2017;195:1253–63.</li>
+      <li>Grasselli G, et al. ESICM guidelines on acute respiratory distress syndrome. <i>Intensive Care Med</i> 2023;49:727–59.</li>
+      <li>ARDS Definition Task Force. The Berlin definition. <i>JAMA</i> 2012;307:2526–33.</li>
+      <li>Matthay MA, et al. A new global definition of ARDS. <i>Am J Respir Crit Care Med</i> 2024;209:37–47.</li>
+      <li>Amato MBP, et al. Driving pressure and survival in ARDS. <i>N Engl J Med</i> 2015;372:747–55.</li>
+      <li>Guérin C, et al. Prone positioning in severe ARDS (PROSEVA). <i>N Engl J Med</i> 2013;368:2159–68.</li>
+      <li>Girard TD, et al. Paired SAT + SBT (ABC trial). <i>Lancet</i> 2008;371:126–34.</li>
+      <li>Schmidt GA, et al. / Ouellette DR, et al. ATS/ACCP liberation from mechanical ventilation guideline. <i>Am J Respir Crit Care Med</i> 2017;195:115–9; <i>Chest</i> 2017;151:166–80.</li>
+      <li>Yang KL, Tobin MJ. A prospective study of indexes predicting the outcome of trials of weaning. <i>N Engl J Med</i> 1991;324:1445–50.</li>
+      <li>Devlin JW, et al. SCCM PADIS guideline. <i>Crit Care Med</i> 2018;46:e825–73.</li>
+      <li>Carney N, et al. Guidelines for the management of severe TBI, 4th ed. (Brain Trauma Foundation). <i>Neurosurgery</i> 2017;80:6–15.</li>
+      <li>Robba C, et al. Mechanical ventilation in patients with acute brain injury: ESICM consensus. <i>Intensive Care Med</i> 2020;46:2397–410.</li>
+      <li>Tonna JE, et al. ELSO guideline: adult respiratory failure (VV-ECMO). <i>ASAIO J</i> 2021;67:601–10.</li>
+      <li>Klompas M, et al. SHEA/IDSA/APIC strategies to prevent VAP/VAE in acute-care hospitals: 2022 update. <i>Infect Control Hosp Epidemiol</i> 2022;43:687–713.</li>
+      <li>Georgopoulos D, et al. Bedside waveforms interpretation to identify patient–ventilator asynchronies. <i>Intensive Care Med</i> 2006;32:34–47.</li>
+      <li>Bojar RM. <i>Manual of Perioperative Care in Adult Cardiac Surgery.</i> Wiley (current ed.). (CVICU ventilation and extubation practice.)</li>
+      <li>Rochwerg B, et al. Official ERS/ATS clinical practice guidelines: noninvasive ventilation for acute respiratory failure. <i>Eur Respir J</i> 2017;49:1602426. (Module 11 NIV indications and cautions.)</li>
+      <li>Life-in-ICU (Dr. Archana Sinha). "Bedside NIV Settings made easy." Facebook reel, accessed Dec 2026. <a href="https://facebook.com/reel/1180890464630754/" target="_blank" rel="noopener">facebook.com/reel/1180890464630754</a> (Module 11 starting settings and titration framing, summarized in our own words.)</li>
+    </ol>
+  </div>
+  <div class="card warnbox"><b>Scope.</b> Built as a bedside teaching aid for ICU nurses. Simulators are simplified physics models, not validated clinical tools. Items marked <span class="badge b-v">VERIFY LOCAL</span> depend on your unit protocol. Do not enter patient identifiers anywhere on this page.</div>
+</section>
+
+</main>
+<footer>The Breath Room · Bedside Teaching Series · Educational use only — verify local policy and provider orders.</footer>
+
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* ---------- Tabs ---------- */
+const panels=$$('section.panel'), tabs=$('#tabs');
+panels.forEach(p=>{const b=document.createElement('button');b.innerHTML='<span class="n">'+p.dataset.n+'</span>'+p.dataset.title;b.dataset.t=p.id;b.onclick=()=>show(p.id,true);tabs.appendChild(b)});
+function show(id,push){
+  panels.forEach(p=>p.classList.toggle('on',p.id===id));
+  $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===id));
+  const tb=$('#tabs button.on'); if(tb) tb.scrollIntoView({inline:'center',block:'nearest'});
+  if(push){try{history.replaceState(null,'','#'+id)}catch(e){} window.scrollTo({top:0})}
+  store.set('br_tab',id); activeTab=id;
+}
+let activeTab='start';
+const startId=(location.hash||'').slice(1)||store.get('br_tab','start');
+show(document.getElementById(startId)?startId:'start',false);
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(document.getElementById(h)&&h!==activeTab)show(h,false)});
+
+/* ---------- Theme ---------- */
+if(store.get('br_theme','dark')==='light') document.body.classList.add('light');
+$('#themeBtn').onclick=()=>{document.body.classList.toggle('light');store.set('br_theme',document.body.classList.contains('light')?'light':'dark')};
+
+/* ---------- Unit lens ---------- */
+let lens=store.get('br_lens','all');
+function applyLens(){
+  $$('.lensbar button').forEach(b=>b.classList.toggle('on',b.dataset.lens===lens));
+  $$('.lens[data-unit]').forEach(el=>{const u=el.dataset.unit;el.classList.toggle('hidden-lens',lens!=='all'&&u!=='all'&&u!==lens)});
+  $$('.lensrow').forEach(el=>el.classList.toggle('hidden-lens',lens!=='all'&&el.dataset.unit!==lens));
+  renderQuiz(); renderGems();
+}
+$$('.lensbar button').forEach(b=>b.onclick=()=>{lens=b.dataset.lens;store.set('br_lens',lens);applyLens()});
+
+/* ---------- Lung simulator ---------- */
+function simulate(p){
+  // p: mode, RR, Vt(L), Pi, PEEP, C(L/cmH2O), R, pattern
+  const dt=0.01, T=12, n=Math.round(T/dt);
+  const P=new Float32Array(n),F=new Float32Array(n),V=new Float32Array(n);
+  let v=0, cyc=60/p.RR, Ti=p.Ti||1.0, hold=p.mode==='VC'?0.3:0, flowSet=p.Vt/(Ti-hold);
+  let peakF=0, inInsp=false, lastStart=-99, cycledAt=-1, vEnd=0, dispV=0, leakFrac=p.pattern==='leak'?0.7:1;
+  let dblK=-1, nextTrig=0.2, breathIdx=0, maxP=0, platP=0, endExpV=0, minEEV=99, vtMeas=0, vStart=0;
+  for(let i=0;i<n;i++){
+    const t=i*dt; let f=0, paw=p.PEEP, pm=0;
+    if(p.mode==='CPAP'){
+      const ph=(t%cyc)/cyc, a=0.35;
+      f=a*Math.sin(2*Math.PI*ph); paw=p.PEEP-1.2*Math.sin(2*Math.PI*ph);
+      v+=f*dt; if(v<0)v=0; P[i]=paw;F[i]=f;V[i]=v; continue;
+    }
+    // trigger logic
+    let start=false;
+    if(p.mode==='PSV'){
+      if(!inInsp && t>=nextTrig){start=true}
+    } else {
+      const k=Math.floor(t/cyc); if(k!==breathIdx||i===0){ if(i===0||k!==breathIdx){start=true;breathIdx=k} }
+      if(p.pattern==='double'){const tc=t%cyc; if(!inInsp && tc>=Ti+0.12 && dblK!==breathIdx){start=true;dblK=breathIdx}}
+    }
+    if(start){inInsp=true;lastStart=t;peakF=0;vStart=v; if(p.pattern==='leak'){v=0}}
+    const tin=t-lastStart;
+    // patient effort for PSV trigger dip
+    if(p.mode==='PSV' && !inInsp && nextTrig-t<0.15 && nextTrig-t>0){pm=-1.5}
+    if(inInsp){
+      if(p.mode==='VC'){
+        if(tin<Ti-hold){f=flowSet}else{f=0}
+        let eff=0;
+        if(p.pattern==='starve'){eff=-7*Math.sin(Math.PI*Math.min(tin/(Ti-hold),1))}
+        paw=p.PEEP+v/p.C+p.R*f+eff;
+        if(tin>=Ti-dt/2){inInsp=false;cycledAt=t}
+      } else {
+        const Pset=p.Pi; f=Math.max(0,(Pset-v/p.C)/p.R);
+        if(tin<0.08) f*=tin/0.08;
+        paw=p.PEEP+Pset*Math.min(1,tin/0.06);
+        if(f>peakF)peakF=f;
+        if(p.mode==='PC'){ if(tin>=Ti-dt/2){inInsp=false;cycledAt=t} }
+        else { if((tin>0.2 && f<0.25*peakF) || tin>2.5){inInsp=false;cycledAt=t;nextTrig=t+Math.max(1.2,60/p.RR-tin)+ (Math.sin(t*3.1)*0.35)} }
+      }
+      if(!inInsp){vEnd=v}
+    } else {
+      f=-(v/(p.R*p.C)); paw=p.PEEP+pm;
+      if(pm<0) f+=0.06;
+      if(p.pattern==='ineffective'){const tc=t%cyc;const d=tc-(Ti+1.3);if(d>0&&d<0.35){const s=Math.sin(Math.PI*d/0.35);f+=0.22*s;paw-=1.6*s}}
+    }
+    if(p.pattern==='secretions'){const s=Math.sin(2*Math.PI*14*t);f+=0.045*s;paw+=0.9*s}
+    v+=f*dt; if(v<0)v=0;
+    if(p.pattern==='leak'){ dispV = inInsp? v : (vEnd - leakFrac*(vEnd-v)) } else dispV=v;
+    P[i]=paw;F[i]=f;V[i]=dispV;
+    if(t>T-3*cyc && t<T){ if(paw>maxP)maxP=paw; }
+  }
+  // stats from last full breath
+  const s={}; s.Ppeak=0; s.Pplat=null; s.vt=0; s.eev=0;
+  const lastK=Math.floor((T-0.01)/cyc)-1, t0=Math.max(0,lastK*cyc), t1=t0+cyc;
+  let vmin=99,vmax=0;
+  for(let i=Math.round(t0/dt);i<Math.min(n,Math.round(t1/dt));i++){ if(P[i]>s.Ppeak)s.Ppeak=P[i]; if(V[i]>vmax)vmax=V[i]; if(V[i]<vmin)vmin=V[i]; }
+  if(p.mode==='VC'){const ip=Math.round((t0+Ti-0.05)/dt); if(ip<n)s.Pplat=P[ip]}
+  s.vt=(vmax-vmin)*1000; s.eev=vmin; s.autoPEEP=vmin/p.C; s.endFlow=F[Math.min(n-1,Math.round((t1-dt)/dt))];
+  s.Ti=Ti; s.Te=cyc-Ti; s.cyc=cyc;
+  return {P,F,V,dt,T,s};
+}
+
+function makeScope(canvas){
+  const ctx=canvas.getContext('2d'); let data=null, t0=performance.now(), raf=0, running=true;
+  function fit(){const cw=canvas.clientWidth||1000;const narrow=cw<600;const w=narrow?640:1000,h=narrow?600:420;if(canvas.width!==w){canvas.width=w;canvas.height=h}}
+  function draw(now){
+    fit();const W=canvas.width,H=canvas.height; ctx.clearRect(0,0,W,H);
+    if(!data){return}
+    const el=((now-t0)/1000)%data.T, cut=Math.floor(el/data.dt), n=data.P.length;
+    const lanes=[{a:data.P,c:'#e0b44c',lab:'Paw cmH₂O',min:-5,max:Math.max(40,Math.ceil(maxOf(data.P)/5)*5+5)},
+                 {a:data.F,c:'#2bb3a6',lab:'Flow L/min',min:-Math.max(1,absMax(data.F)*1.15),max:Math.max(1,absMax(data.F)*1.15),scale:60},
+                 {a:data.V,c:'#d9556b',lab:'Vol mL',min:0,max:Math.max(0.6,maxOf(data.V)*1.2),scale:1000}];
+    const lh=H/3, padL=70;
+    lanes.forEach((L,li)=>{
+      const y0=li*lh+8, h=lh-16;
+      ctx.strokeStyle='#1d2c31';ctx.lineWidth=1;
+      for(let g=0;g<=4;g++){const y=y0+h*g/4;ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(W-8,y);ctx.stroke()}
+      const yOf=v=>y0+h-(v-L.min)/(L.max-L.min)*h;
+      if(L.min<0){ctx.strokeStyle='#3a5258';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(padL,yOf(0));ctx.lineTo(W-8,yOf(0));ctx.stroke();ctx.setLineDash([])}
+      ctx.fillStyle='#9fb1b6';ctx.font='20px Space Mono, monospace';ctx.fillText(L.lab.split(' ')[0],8,y0+22);
+      ctx.font='16px Space Mono, monospace';ctx.fillText(L.lab.split(' ')[1]||'',8,y0+42);
+      const sc=L.scale||1; ctx.fillText(Math.round(L.max*sc),8,y0+h-4>y0+60?y0+64:y0+64);
+      const xOf=i=>padL+(W-8-padL)*i/n;
+      // ghost
+      ctx.strokeStyle=L.c+'33';ctx.lineWidth=2;ctx.beginPath();
+      for(let i=cut;i<n;i+=2){const x=xOf(i),y=yOf(L.a[i]);if(i===cut)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.stroke();
+      ctx.strokeStyle=L.c;ctx.lineWidth=3;ctx.beginPath();
+      for(let i=0;i<cut;i+=1){const x=xOf(i),y=yOf(L.a[i]);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.stroke();
+      ctx.fillStyle='#ffffff';const cx=xOf(cut);ctx.fillRect(cx-1,y0,2,h);
+    });
+  }
+  function loop(now){ if(running && canvas.offsetParent!==null) draw(now); raf=requestAnimationFrame(loop) }
+  raf=requestAnimationFrame(loop);
+  return {set(d){data=d;t0=performance.now()}};
+}
+function maxOf(a){let m=-1e9;for(let i=0;i<a.length;i++)if(a[i]>m)m=a[i];return m}
+function absMax(a){let m=0;for(let i=0;i<a.length;i++){const v=Math.abs(a[i]);if(v>m)m=v}return m}
+
+/* Modes simulator UI */
+const simScope=makeScope($('#simCanvas')); let simMode='VC';
+$$('#simMode button').forEach(b=>b.onclick=()=>{simMode=b.dataset.m;$$('#simMode button').forEach(x=>x.classList.toggle('on',x===b));runSim()});
+['sRR','sVt','sPi','sPEEP','sC','sR'].forEach(id=>$('#'+id).addEventListener('input',runSim));
+function kpi(k,v,cls){return '<div class="kpi '+(cls||'')+'"><div class="k">'+k+'</div><div class="v">'+v+'</div></div>'}
+function runSim(){
+  const RR=+$('#sRR').value,Vt=+$('#sVt').value,Pi=+$('#sPi').value,PEEP=+$('#sPEEP').value,C=+$('#sC').value,R=+$('#sR').value;
+  $('#vRR').textContent=RR;$('#vVt').textContent=Vt;$('#vPi').textContent=Pi;$('#vPEEP').textContent=PEEP;$('#vC').textContent=C;$('#vR').textContent=R;
+  $('#lVt').style.opacity=simMode==='VC'?1:.35;$('#lPi').style.opacity=(simMode==='PC'||simMode==='PSV')?1:.35;
+  const d=simulate({mode:simMode,RR,Vt:Vt/1000,Pi,PEEP,C:C/1000,R,Ti:1.0,pattern:'none'});
+  simScope.set(d); const s=d.s;
+  let h='';
+  if(simMode==='CPAP'){h=kpi('Mode','CPAP')+kpi('PEEP',PEEP)+kpi('Support','Patient');}
+  else{
+    h+=kpi('Ppeak',s.Ppeak.toFixed(0),s.Ppeak>35?'bad':s.Ppeak>30?'warn':'ok');
+    if(s.Pplat!==null)h+=kpi('Pplat',s.Pplat.toFixed(0),s.Pplat>30?'bad':s.Pplat>27?'warn':'ok');
+    if(s.Pplat!==null)h+=kpi('ΔP',(s.Pplat-PEEP).toFixed(0),(s.Pplat-PEEP)>15?'warn':'ok');
+    h+=kpi('Vt mL',s.vt.toFixed(0),(simMode!=='VC'&&s.vt<300)?'warn':'');
+    const ap=s.autoPEEP; h+=kpi('Auto-PEEP',ap.toFixed(1),ap>2?'bad':ap>0.7?'warn':'ok');
+    h+=kpi('I:E','1:'+(s.Te/s.Ti).toFixed(1),(s.Te/s.Ti)<1.5?'warn':'');
+    h+=kpi('VE L/min',(s.vt*RR/1000).toFixed(1));
+  }
+  $('#simKpi').innerHTML=h;
+}
+runSim();
+
+/* Waveform library */
+const WAV=[
+ {id:'normal',name:'Normal VC',p:{mode:'VC',RR:14,Vt:.45,PEEP:5,C:.05,R:10},cue:'Square flow in, smooth exponential flow out that returns to zero. Pressure rises, then a flat plateau during the hold.',why:'Baseline for comparison.',fix:'Know this shape cold.'},
+ {id:'auto',name:'Auto-PEEP',p:{mode:'VC',RR:28,Vt:.5,PEEP:5,C:.05,R:28},cue:'Expiratory flow does not reach zero before the next breath. Volume baseline creeps up.',why:'Not enough time to exhale: high RR, high resistance (asthma/COPD), large Vt.',fix:'↓ RR, ↓ Vt, shorten Ti / ↑ insp flow, bronchodilators, suction. Expiratory hold to measure. Crash → disconnect.'},
+ {id:'starve',name:'Flow starvation',p:{mode:'VC',RR:16,Vt:.45,PEEP:5,C:.05,R:10,pattern:'starve'},cue:'Pressure curve "scooped" or dented during inspiration in volume control.',why:'Patient wants more flow than the vent gives. High work of breathing.',fix:'↑ inspiratory flow, consider PC or PRVC, treat pain/anxiety/acidosis.'},
+ {id:'double',name:'Double trigger',p:{mode:'VC',RR:14,Vt:.4,PEEP:5,C:.05,R:10,Ti:.7,pattern:'double'},cue:'Two breaths back-to-back with little or no exhalation. Volume stacks; peak pressure spikes.',why:'Patient effort lasts longer than the set Ti (often with low Vt in ARDS). Delivers up to 2× Vt.',fix:'Lengthen Ti, review Vt, consider deeper sedation; in severe ARDS consider NMB per order.'},
+ {id:'ineff',name:'Ineffective effort',p:{mode:'VC',RR:14,Vt:.5,PEEP:5,C:.05,R:22,pattern:'ineffective'},cue:'A bump in expiratory flow and a dip in pressure with no breath delivered.',why:'Patient tries but cannot trigger — common with auto-PEEP or over-assist.',fix:'Treat auto-PEEP, adjust trigger sensitivity, reduce over-support. Linked to worse outcomes if frequent.'},
+ {id:'secr',name:'Secretions',p:{mode:'VC',RR:16,Vt:.45,PEEP:5,C:.05,R:14,pattern:'secretions'},cue:'Sawtooth "fuzz" on flow and pressure in both phases. Coarse rhonchi.',why:'Secretions or water in the circuit.',fix:'Suction. Drain circuit condensate away from the patient.'},
+ {id:'leak',name:'Air leak',p:{mode:'VC',RR:14,Vt:.45,PEEP:5,C:.05,R:10,pattern:'leak'},cue:'Volume trace does not return to zero — then drops straight down at the next breath. Exhaled Vt < set Vt.',why:'Cuff leak, circuit leak, bronchopleural fistula, chest tube air leak.',fix:'Check cuff pressure, circuit connections, ETT position; check chest tube air leak chamber.'}
+];
+const wavScope=makeScope($('#wavCanvas'));
+WAV.forEach((w,i)=>{const b=document.createElement('button');b.textContent=w.name;b.onclick=()=>pickWav(i);$('#wavSel').appendChild(b)});
+function pickWav(i){
+  $$('#wavSel button').forEach((b,j)=>b.classList.toggle('on',i===j));
+  const w=WAV[i]; const p=Object.assign({Ti:1.0,pattern:'none',Pi:15},w.p);
+  wavScope.set(simulate(p));
+  $('#wavInfo').innerHTML='<div class="card"><h4 style="margin-top:0">What you see</h4><p>'+w.cue+'</p></div><div class="card"><h4 style="margin-top:0">Why</h4><p>'+w.why+'</p></div><div class="card"><h4 style="margin-top:0">What to do</h4><p>'+w.fix+'</p></div>';
+}
+pickWav(1);
+
+/* PBW */
+function pbw(){
+  const sex=$('#pbwSex').value; let h=+$('#pbwH').value; if($('#pbwU').value==='in')h*=2.54;
+  const w=(sex==='m'?50:45.5)+0.91*(h-152.4);
+  if(!(h>100)||w<20){$('#pbwOut').innerHTML='Enter a valid height.';return}
+  let rows=[4,5,6,7,8].map(k=>'<div class="kpi '+(k===6?'ok':'')+'"><div class="k">'+k+' mL/kg</div><div class="v">'+Math.round(w*k)+'</div></div>').join('');
+  $('#pbwOut').innerHTML='<div class="kpis"><div class="kpi"><div class="k">PBW kg</div><div class="v">'+w.toFixed(1)+'</div></div>'+rows+'</div><p class="muted" style="margin:8px 0 0;font-size:13px">Start ARDS at 6 mL/kg. Range 4–8 mL/kg. Height used: '+h.toFixed(0)+' cm.</p>';
+}
+['pbwSex','pbwH','pbwU'].forEach(id=>$('#'+id).addEventListener('input',pbw));pbw();
+
+/* PEEP table */
+const PT=[[.3,5],[.4,5],[.4,8],[.5,8],[.5,10],[.6,10],[.7,10],[.7,12],[.7,14],[.8,14],[.9,14],[.9,16],[.9,18],[1.0,'18–24']];
+function pt(){const i=+$('#peepSlider').value;$('#pfStep').textContent=i+1;$('#pfFi').textContent=PT[i][0].toFixed(1);$('#pfPe').textContent=PT[i][1]}
+$('#peepSlider').addEventListener('input',pt);pt();
+
+/* Mechanics */
+function mech(){
+  const vt=+$('#mVt').value,pe=+$('#mPeep').value,pk=+$('#mPk').value,pl=+$('#mPl').value,fl=+$('#mFl').value;
+  const dp=pl-pe, c=dp>0?vt/dp:NaN, r=fl>0?(pk-pl)/(fl/60):NaN;
+  $('#mechOut').innerHTML=kpi('ΔP',isFinite(dp)?dp.toFixed(0):'—',dp>15?'warn':'ok')+kpi('Cstat mL/cmH₂O',isFinite(c)?c.toFixed(0):'—',c<30?'bad':c<45?'warn':'ok')+kpi('Raw cmH₂O/L/s',isFinite(r)?r.toFixed(1):'—',r>15?'warn':'ok')+kpi('Peak–plat gap',(pk-pl).toFixed(0),(pk-pl)>10?'warn':'ok');
+  const t=[];
+  if(pl>30)t.push('<b>Pplat &gt;30</b> — overdistension risk. Discuss ↓ Vt with the team.');
+  if(dp>15)t.push('<b>ΔP &gt;15</b> — high stress on the open lung. Review Vt and PEEP.');
+  if(pk-pl>10)t.push('<b>Big peak–plat gap</b> — think resistance: suction, kink, biting, bronchospasm, small ETT.');
+  if(c<40&&pl>25)t.push('<b>Low compliance</b> — stiff lung or chest wall: ARDS, edema, PTX, mainstem, abdomen, auto-PEEP.');
+  if(pl<pe)t.push('Pplat cannot be lower than PEEP. Recheck the numbers.');
+  if(!t.length)t.push('Mechanics look acceptable. Trend them every shift and after every change.');
+  $('#mechTxt').innerHTML=t.join('<br>');
+}
+['mVt','mPeep','mPk','mPl','mFl'].forEach(id=>$('#'+id).addEventListener('input',mech));mech();
+
+/* ABG */
+function abg(){
+  const ph=+$('#aPH').value,co2=+$('#aCO2').value,hco3=+$('#aHCO3').value,po2=+$('#aPO2').value,fi=+$('#aFi').value/100,pe=+$('#aPeep').value,rr=+$('#aRR').value,tg=+$('#aTgt').value;
+  const pf=fi>0?po2/fi:NaN; let sev='—',sc='';
+  if(pf>300){sev='Not in ARDS range';sc='ok'}else if(pf>200){sev='Mild range';sc='warn'}else if(pf>100){sev='Moderate range';sc='bad'}else{sev='Severe range';sc='bad'}
+  let state=ph<7.35?'Acidemia':ph>7.45?'Alkalemia':'Normal pH', prim='';
+  if(ph<7.35){prim=co2>45&&hco3>=22?'Respiratory acidosis':hco3<22&&co2<=45?'Metabolic acidosis':co2>45&&hco3<22?'Mixed respiratory + metabolic acidosis':'Check values'}
+  else if(ph>7.45){prim=co2<35&&hco3<=26?'Respiratory alkalosis':hco3>26&&co2>=35?'Metabolic alkalosis':co2<35&&hco3>26?'Mixed alkalosis':'Check values'}
+  else{prim=(co2>45||co2<35||hco3<22||hco3>26)?'Compensated or mixed — look at the trend':'Normal acid–base'}
+  const newRR=rr*co2/tg;
+  let h=kpi('pH state',state,ph<7.30||ph>7.50?'bad':(ph<7.35||ph>7.45)?'warn':'ok')+kpi('P/F',isFinite(pf)?pf.toFixed(0):'—',sc)+kpi('Est. RR for target',isFinite(newRR)?newRR.toFixed(0):'—',newRR>35?'bad':'');
+  $('#abgKpi').innerHTML=h;
+  const t=['<b>Primary:</b> '+prim+'.','<b>Oxygenation:</b> P/F '+(isFinite(pf)?pf.toFixed(0):'—')+' — '+sev+(pe<5?' (PEEP &lt;5: Berlin grading not valid).':'.')];
+  if(hco3<22&&ph<7.35){const w=1.5*hco3+8;t.push('<b>Winter\'s formula:</b> expected PaCO₂ '+(w-2).toFixed(0)+'–'+(w+2).toFixed(0)+'. '+(co2>w+2?'PaCO₂ is higher → added respiratory acidosis. Ventilation may be too low.':co2<w-2?'PaCO₂ is lower → added respiratory alkalosis.':'Appropriate respiratory compensation.'))}
+  if(co2>tg+2)t.push('<b>Ventilation knob:</b> to move PaCO₂ from '+co2+' to '+tg+', RR ≈ '+newRR.toFixed(0)+' (Vt unchanged). '+(newRR>30?'High RR — watch for auto-PEEP; check Pplat before raising Vt. In ARDS, pH ≥7.30 may be acceptable.':''));
+  else if(co2<tg-2)t.push('<b>Ventilation knob:</b> PaCO₂ below target. If the set rate drives it, RR ≈ '+newRR.toFixed(0)+'. If the patient over-breathes, find the cause (pain, anxiety, fever, acidosis, hypoxia).');
+  if(po2<55||(fi>0&&po2/fi<200))t.push('<b>Oxygen knob:</b> step up the PEEP/FiO₂ table. Suction, reposition, check tube and breath sounds.');
+  else if(po2>100&&fi>0.4)t.push('<b>Oxygen knob:</b> PaO₂ is above need. Wean FiO₂ first.');
+  $('#abgOut').innerHTML=t.join('<br>');
+}
+['aPH','aCO2','aHCO3','aPO2','aFi','aPeep','aRR','aTgt'].forEach(id=>$('#'+id).addEventListener('input',abg));abg();
+
+/* Checklists */
+function checklist(el,res,items,okMsg,badMsg){
+  el.innerHTML=items.map((t,i)=>'<label class="check"><input type="checkbox" data-i="'+i+'"><span>'+t+'</span></label>').join('');
+  const upd=()=>{const c=el.querySelectorAll('input:checked').length;res.className='result '+(c===items.length?'r-ok':'r-warn');res.textContent=c===items.length?okMsg:(c+' / '+items.length+' — '+badMsg)};
+  el.addEventListener('change',upd);upd();
+}
+checklist($('#sbtList'),$('#sbtRes'),[
+  'Cause of respiratory failure improving','FiO₂ ≤0.5 (some protocols ≤0.4)','PEEP ≤8 cmH₂O (some protocols ≤5)','SpO₂ ≥88–90% on these settings','Hemodynamically stable — no or low-dose, stable vasopressors','Initiates own breaths','No active myocardial ischemia','Passed SAT (or sedation already light)','No increased ICP concern / neuro team agrees'
+],'Screen PASSED — start SBT (CPAP or PS 5–8 / PEEP ≤5, or T-piece) per order','not ready yet');
+checklist($('#proneList'),$('#proneRes'),[
+  'Provider order and team huddle done; roles assigned (airway lead at head)','ETT secured; depth documented; suction ready','Lines, drains and chest tubes traced and lengthened','Pre-oxygenate on FiO₂ 1.0 per protocol','Tube feeds held per policy; eye care and lubricant done','Face, chest, pelvis, knee pressure points padded','ECG electrodes moved to back; monitoring continuous','After turn: confirm breath sounds, EtCO₂, SpO₂, BP','Plan swimmer position changes every 2 h; arms alternate'
+],'Ready to prone — follow your unit policy','in progress');
+
+/* RSBI */
+function rsbi(){const rr=+$('#rsRR').value,vt=+$('#rsVt').value;const o=$('#rsOut');if(!(vt>0)){o.textContent='Enter Vt';return}const v=rr/(vt/1000);o.className='result '+(v<105?'r-ok':'r-bad');o.textContent='RSBI '+v.toFixed(0)+' — '+(v<105?'favors SBT success':'predicts SBT failure (≥105)')}
+['rsRR','rsVt'].forEach(id=>$('#'+id).addEventListener('input',rsbi));rsbi();
+
+/* Gems */
+const GEMS=[
+ {u:'all',t:'Volume mode → watch pressure. Pressure mode → watch volume.'},
+ {u:'all',t:'Oxygenation = FiO₂ + PEEP. Ventilation = RR × Vt. Do not mix the knobs.'},
+ {u:'all',t:'Set Vt by height, not weight. Measure the height if it was guessed.'},
+ {u:'all',t:'Pplat ≤30, ΔP ideally ≤15. Read Pplat on a calm patient with a 0.5 s hold.'},
+ {u:'all',t:'High peak, normal plateau = tube/airways. High peak, high plateau = lung/chest wall.'},
+ {u:'all',t:'Crash on the vent: disconnect, bag 100%, then DOPES. Easy bag → vent problem.'},
+ {u:'all',t:'Expiratory flow must touch zero. If not, air is trapped — the PEEP display will not tell you.'},
+ {u:'all',t:'Wean FiO₂ before PEEP. Opening lung is slow; losing it is fast.'},
+ {u:'all',t:'Every suction or disconnect can derecruit. Expect a dip in SpO₂ and give it time (or recruit per order).'},
+ {u:'all',t:'Never silence an alarm you have not explained.'},
+ {u:'all',t:'Lighter sedation = shorter vent days. Pair SAT with SBT every day.'},
+ {u:'all',t:'SpO₂ 88–92% is a target in ARDS — not a failure.'},
+ {u:'micu',t:'DKA or severe acidosis: match the pre-intubation minute ventilation right away. A "normal" RR can drop the pH fast.'},
+ {u:'micu',t:'Asthma: low rate, long exhale, accept the CO₂. The enemy is trapped air, not a high PaCO₂.'},
+ {u:'micu',t:'Prone early in severe ARDS — it is a first-line move, not a last resort.'},
+ {u:'cvicu',t:'RV failure hates hypoxia, hypercapnia and acidosis — each one raises PVR.'},
+ {u:'cvicu',t:'Rewarming → CO₂ production ↑. Recheck the gas before you call it "ready."'},
+ {u:'cvicu',t:'The failing LV may lose its best friend (positive pressure) at extubation. Watch for edema and low output.'},
+ {u:'cvicu',t:'On VA-ECMO with native ejection, check a right radial gas for upper-body oxygenation.'},
+ {u:'neuro',t:'CO₂ is a brain drug. Keep PaCO₂ 35–45 unless herniating.'},
+ {u:'neuro',t:'Hyperventilation is a bridge, not a treatment. Short, confirmed, and paired with a definitive plan.'},
+ {u:'neuro',t:'One episode of hypoxia worsens brain outcome. Pre-oxygenate before every suction.'},
+ {u:'neuro',t:'Head midline, HOB 30°, ETT ties off the neck veins.'},
+ {u:'all',t:'NIV: IPAP blows off CO₂, EPAP brings in O₂. PS = IPAP − EPAP.'},
+ {u:'all',t:'NIV is a trial with a clock: repeat ABG in 30–60 min. Failing NIV must not delay intubation.'},
+ {u:'cvicu',t:'Cardiogenic edema loves CPAP — recruited alveoli plus lower LV afterload. Watch the RV as pressures climb.'}
+];
+function renderGems(){const g=$('#gemGrid');g.innerHTML=GEMS.filter(x=>lens==='all'||x.u==='all'||x.u===lens).map(x=>'<div class="card gem"><div class="gl">'+(x.u==='all'?'All units':x.u==='cvicu'?'CVICU':x.u==='micu'?'MICU':'Neuro ICU')+'</div><p style="margin:4px 0 0">'+x.t+'</p></div>').join('')}
+
+/* Quiz */
+const Q=[
+ {u:'all',q:'A 165 cm female has ARDS. What is the starting tidal volume at 6 mL/kg PBW?',o:['about 340 mL','about 410 mL','about 480 mL','about 560 mL'],a:0,r:'PBW = 45.5 + 0.91 × (165 − 152.4) ≈ 57 kg. 57 × 6 ≈ 340 mL.'},
+ {u:'all',q:'Ppeak rises from 26 to 42. Pplat stays 22. What is the most likely cause?',o:['Pneumothorax','Mucus plug or biting the tube','Worsening ARDS','Right mainstem intubation'],a:1,r:'A wide peak–plateau gap with a normal plateau points to airway resistance: secretions, kink, biting, bronchospasm.'},
+ {u:'all',q:'PaO₂ is low on FiO₂ 0.6 and PEEP 10. Which knobs improve oxygenation?',o:['RR and Vt','FiO₂ and PEEP','Flow and trigger','Ti and rise time'],a:1,r:'Oxygenation knobs are FiO₂ and PEEP (mean airway pressure). RR and Vt control CO₂.'},
+ {u:'all',q:'PaCO₂ is 60 on RR 15. Target is 45. Vt stays the same. What is the estimated new RR?',o:['12','18','20','30'],a:2,r:'New RR ≈ 15 × 60 ÷ 45 = 20.'},
+ {u:'all',q:'What is the ARDSNet plateau pressure goal?',o:['≤20','≤25','≤30','≤40'],a:2,r:'Keep Pplat ≤30 cmH₂O. ΔP (Pplat − PEEP) ideally ≤15.'},
+ {u:'all',q:'On the waveform, expiratory flow does not return to zero before the next breath. This means:',o:['Air leak','Auto-PEEP / air trapping','Flow starvation','Normal finding'],a:1,r:'Incomplete exhalation = trapped air (auto-PEEP). Measure it with an expiratory hold.'},
+ {u:'all',q:'Your patient suddenly desaturates and is hard to bag after disconnection. What does that suggest?',o:['Vent malfunction','Patient or tube problem (DOPES)','Low FiO₂ setting','Wrong alarm limits'],a:1,r:'If bagging is hard, the problem is with the patient or tube. Easy bagging with improvement points to the vent.'},
+ {u:'all',q:'Which waveform finding suggests secretions?',o:['Scooped pressure curve','Sawtooth pattern on flow and pressure','Volume not returning to zero','Two stacked breaths'],a:1,r:'A sawtooth "fuzz" in both phases suggests secretions or circuit water. Suction.'},
+ {u:'all',q:'In pressure control, compliance falls. What happens?',o:['Peak pressure rises','Tidal volume falls','Flow becomes square','Nothing changes'],a:1,r:'In PC the pressure is fixed, so lower compliance gives less volume. Watch exhaled Vt.'},
+ {u:'all',q:'Which finding stops an SBT?',o:['RR 26','SpO₂ 93%','RR 38 for 6 minutes with accessory muscle use','HR rise from 88 to 96'],a:2,r:'RR >35 sustained for more than 5 minutes with distress is an SBT failure criterion.'},
+ {u:'all',q:'RR 30 and spontaneous Vt 250 mL. What is the RSBI and meaning?',o:['75 — favors success','120 — predicts failure','8 — normal','250 — not valid'],a:1,r:'RSBI = 30 ÷ 0.25 = 120. ≥105 predicts SBT failure.'},
+ {u:'all',q:'What should you wean first when oxygenation is above goal?',o:['PEEP','FiO₂','RR','Vt'],a:1,r:'Wean FiO₂ first. Dropping PEEP early can collapse the lung.'},
+ {u:'all',q:'P/F 140 on PEEP 10 with bilateral infiltrates after pneumonia. Berlin severity?',o:['Mild','Moderate','Severe','Not ARDS'],a:1,r:'Moderate = P/F 101–200 on PEEP ≥5.'},
+ {u:'all',q:'Which patients meet the PROSEVA threshold for prone positioning?',o:['P/F <300','P/F <150 on FiO₂ ≥0.6, PEEP ≥5','Any intubated pneumonia','Only patients on ECMO'],a:1,r:'PROSEVA enrolled severe ARDS: P/F <150 with FiO₂ ≥0.6 and PEEP ≥5, prone ~16 h/day.'},
+ {u:'all',q:'A scooped (dented) pressure curve during inspiration in volume control means:',o:['Auto-PEEP','Flow starvation','Leak','Ineffective trigger'],a:1,r:'The patient pulls harder than the set flow. Increase flow or consider a pressure-based mode.'},
+ {u:'all',q:'Target ETT cuff pressure?',o:['5–10 cmH₂O','20–30 cmH₂O','40–50 cmH₂O','Any, if no leak'],a:1,r:'20–30 cmH₂O balances leak/aspiration prevention against tracheal injury.'},
+ {u:'micu',q:'A DKA patient breathing 35/min with PaCO₂ 18 is intubated. Which initial setting is most dangerous?',o:['RR 30','RR 12','FiO₂ 1.0','PEEP 5'],a:1,r:'The patient needs a very high minute ventilation to offset the acidosis. RR 12 lets PaCO₂ rise and the pH can crash.'},
+ {u:'micu',q:'Status asthmaticus on the vent. Best strategy?',o:['High RR to clear CO₂','Low RR, long expiratory time, accept higher PaCO₂','High PEEP 15','Long inspiratory time'],a:1,r:'Give time to exhale. Permissive hypercapnia is acceptable if pH is safe.'},
+ {u:'micu',q:'An ARDS patient has pH 7.31, PaCO₂ 52 on Vt 6 mL/kg and Pplat 29. Best action?',o:['Raise Vt to 8 mL/kg','Accept it — pH ≥7.30 is within ARDSNet goal','Start bicarbonate drip','Lower PEEP'],a:1,r:'ARDSNet accepts pH 7.30–7.45. Raising Vt would push Pplat above 30.'},
+ {u:'micu',q:'Which ATS 2024 recommendation is correct?',o:['Routine prolonged recruitment maneuvers','Corticosteroids are suggested in ARDS','NMB for all ARDS','ECMO for mild ARDS'],a:1,r:'ATS 2024 suggests corticosteroids; it recommends against prolonged recruitment maneuvers.'},
+ {u:'cvicu',q:'Post-CABG patient with RV dysfunction. Which ABG change worsens the RV most?',o:['PaO₂ 110','PaCO₂ 55, pH 7.28','pH 7.42','SpO₂ 96%'],a:1,r:'Hypercapnia and acidosis raise PVR and RV afterload. Fix ventilation.'},
+ {u:'cvicu',q:'As a post-op cardiac patient rewarms and starts shivering, the PaCO₂ typically:',o:['Falls','Rises','Does not change','Becomes unmeasurable'],a:1,r:'Rewarming and shivering raise CO₂ production. Recheck the gas and adjust before extubation.'},
+ {u:'cvicu',q:'Patient on VA-ECMO with recovering native ejection. Where do you draw the ABG to check upper-body oxygenation?',o:['Left femoral arterial line','Right radial arterial line','Post-oxygenator port','Any venous line'],a:1,r:'The right radial best reflects blood from the native heart going to the brain and coronaries (differential hypoxemia check).'},
+ {u:'cvicu',q:'Why may BP and pulmonary edema worsen after extubating a patient with poor LV function?',o:['Loss of positive pressure raises LV afterload and venous return','Extubation lowers heart rate','FiO₂ drops','Chest tubes are removed'],a:0,r:'Positive pressure lowers LV afterload and preload. Removing it can unmask LV failure.'},
+ {u:'neuro',q:'TBI patient without signs of herniation. PaCO₂ goal?',o:['25–30','30–35','35–45','45–55'],a:2,r:'Normocapnia. Prophylactic hyperventilation (PaCO₂ ≤25) is not recommended.'},
+ {u:'neuro',q:'A patient shows a blown pupil and posturing. Short-term ventilation move as a bridge?',o:['Lower RR','Brief hyperventilation per order while definitive treatment starts','Raise PEEP to 20','Switch to CPAP'],a:1,r:'Brief hyperventilation lowers ICP as a bridge to definitive therapy (osmotherapy, surgery). Confirm with EtCO₂/ABG.'},
+ {u:'neuro',q:'Before endotracheal suctioning in a patient with labile ICP, you should:',o:['Lower FiO₂','Pre-oxygenate and keep passes short; give ordered sedation first','Lay the patient flat','Turn off the vent alarms'],a:1,r:'Suction spikes ICP and can cause hypoxia. Pre-oxygenate, limit passes, pre-treat per order.'},
+ {u:'neuro',q:'Which oxygenation value should be avoided in severe TBI?',o:['SpO₂ 95%','PaO₂ <60 / SpO₂ <90%','PaO₂ 100','SpO₂ 97%'],a:1,r:'Hypoxia (PaO₂ <60 or SpO₂ <90%) is linked to worse outcomes after TBI.'},
+ {u:'all',q:'COPD exacerbation: pH 7.27, PaCO₂ 68, SpO₂ 90% on 2 L. Which NIV mode fits best?',o:['CPAP','BiPAP','HFNC alone','No support — observe'],a:1,r:'This is ventilatory failure with CO₂ retention and acidosis. BiPAP adds pressure support (IPAP − EPAP) to help clear CO₂. CPAP mainly oxygenates.'},
+ {u:'all',q:'On BiPAP 12/5, repeat ABG still shows high PaCO₂ and low pH, but SpO₂ is fine. What is the next titration move?',o:['Raise EPAP to 10','Raise IPAP to widen pressure support','Raise FiO₂ to 100%','Lower the backup rate'],a:1,r:'CO₂ clearance follows the IPAP–EPAP gap. Raising IPAP widens PS and increases tidal volume. EPAP/FiO₂ are the oxygenation knobs.'},
+ {u:'all',q:'After 45 minutes on BiPAP the ABG is worse, RR is 38, and the patient is tiring and drowsier. What now?',o:['Raise FiO₂ and recheck in 4 hours','Tighten the mask and continue','Prepare to intubate — do not delay','Switch to CPAP'],a:2,r:'NIV is a time-boxed trial. Worsening gas, fatigue, and falling mentation mean failure. Delayed intubation is the harm to avoid.'}
+];
+let qState={};
+const perm=Q.map((q,i)=>{const o=q.o.map((_,j)=>j);let seed=(i+1)*9301;for(let k=o.length-1;k>0;k--){seed=(seed*49297+233280)%1000003;const r=seed%(k+1);[o[k],o[r]]=[o[r],o[k]]}return o});
+function renderQuiz(){
+  const list=Q.map((q,i)=>({q,i})).filter(x=>lens==='all'||x.q.u==='all'||x.q.u===lens);
+  const L=$('#qList'); L.innerHTML='';
+  list.forEach((x,k)=>{
+    const d=document.createElement('div');d.className='q'+(qState[x.i]!==undefined?' done':'');
+    const tag=x.q.u==='all'?'All units':x.q.u==='cvicu'?'CVICU':x.q.u==='micu'?'MICU':'Neuro ICU';
+    d.innerHTML='<div class="qh">Q'+(k+1)+' · '+tag+'</div><p class="qt">'+x.q.q+'</p>'+perm[x.i].map((j,pos)=>{const o=x.q.o[j];let c='opt';if(qState[x.i]!==undefined){if(j===x.q.a)c+=' right';else if(j===qState[x.i])c+=' wrong'}return '<button class="'+c+'" data-q="'+x.i+'" data-j="'+j+'">'+String.fromCharCode(65+pos)+'. '+o+'</button>'}).join('')+'<div class="rat"><b>'+(qState[x.i]===x.q.a?'Correct. ':'Answer: '+String.fromCharCode(65+perm[x.i].indexOf(x.q.a))+'. ')+'</b>'+x.q.r+'</div>';
+    L.appendChild(d);
+  });
+  L.querySelectorAll('button.opt').forEach(b=>b.onclick=()=>{const qi=+b.dataset.q;if(qState[qi]!==undefined)return;qState[qi]=+b.dataset.j;renderQuiz()});
+  const ans=list.filter(x=>qState[x.i]!==undefined), right=ans.filter(x=>qState[x.i]===x.q.a).length;
+  $('#qScore').textContent='Score: '+right+' / '+ans.length+' answered · '+list.length+' questions in this lens';
+}
+$('#qReset').onclick=()=>{qState={};renderQuiz()};
+
+/* NIV pressure-support explorer (Module 11) */
+function nivCalc(){
+  const ip=+$('#nivIpap').value, ep=+$('#nivEpap').value, ps=ip-ep;
+  $('#nivIpapV').textContent=ip; $('#nivEpapV').textContent=ep;
+  $('#nivOut').innerHTML=kpi('IPAP',ip)+kpi('EPAP',ep)+kpi('PS = IPAP−EPAP',ps,ps<3?'warn':ps>15?'bad':'ok')+kpi('Peak pressure',ip,ip>=25?'bad':ip>=20?'warn':'ok');
+  const t=[];
+  if(ps<3)t.push('<b>Very little support.</b> The gap is too small to help much with CO₂ — this behaves almost like CPAP.');
+  else if(ps<=10)t.push('<b>Typical support range.</b> This gap is your ventilation / CO₂ knob. EPAP '+ep+' is doing the oxygenation (PEEP) work.');
+  else t.push('<b>Large support.</b> Strong CO₂ clearance help — watch tidal volumes, leak, synchrony, and gastric distension.');
+  if(ip>=20)t.push('<b>Peak pressure ≥20</b> — gastric insufflation risk climbs toward 20–25. Sit the patient up, watch the belly, notify the provider.');
+  if(ep>=ip)t.push('<b>EPAP must stay below IPAP</b> on BiPAP — otherwise there is no pressure support.');
+  $('#nivTxt').innerHTML=t.join('<br>');
+}
+['nivIpap','nivEpap'].forEach(id=>$('#'+id).addEventListener('input',nivCalc));nivCalc();
+
+applyLens();
+})();
+</script>
+</body>
+</html>
