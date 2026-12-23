@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Breath Room — ICU Ventilator Management · Bedside Teaching Series</title>
+<title>The Vent Room — ICU Ventilator Management · Bedside Teaching Series</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -127,7 +127,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;paddin
   <div class="brand">
     <div>
       <div class="eyebrow">Bedside Teaching Series · Critical Care</div>
-      <h1>The <em>Breath</em> Room</h1>
+      <h1>The <em>Vent</em> Room</h1>
       <p class="sub">ICU ventilator management — modes, mechanics, ABGs, waveforms, alarms, rescue, liberation and NIV.</p>
     </div>
     <div class="ctrls">
@@ -812,15 +812,64 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;paddin
   </div>
 </section>
 
-<!-- ============ 12 GEMS ============ -->
-<section class="panel" id="gems" data-title="Clinical Gems" data-n="12">
+<!-- ============ 12 VENTILATOR MODES ============ -->
+<section class="panel" id="ventmodes" data-title="Ventilator Modes" data-n="12">
+<div class="kicker">Module 12 · Ventilator modes made easy</div>
+<h2>Ventilator modes made easy — who does the work?</h2>
+<p class="lede">Every mode answers one question: <b>who does the work of breathing — the ventilator, the patient, or both?</b> Read the mode name that way and the settings, alarms, and weaning plan start to make sense. Settings are always per provider order and local protocol; this is educational only.</p>
+<div class="card gem"><div class="gl">🏋️ The gym spotter analogy</div>
+<p>Picture the ventilator as a <b>spotter at the bench press</b>:</p>
+<ul class="ste">
+<li><b>A/C</b> — the spotter lifts the whole bar every rep, even if you only touch it. Every triggered breath gets the full set breath.</li>
+<li><b>SIMV</b> — the spotter does the set reps on schedule; between sets, you lift on your own.</li>
+<li><b>PSV</b> — you start every rep; the spotter keeps hands under the bar and helps each one up.</li>
+<li><b>CPAP</b> — the spotter just keeps the bar racked at the right height. All the lifting is yours.</li>
+<li><b>PRVC</b> — the spotter watches your form and adjusts the help rep by rep, so you hit the target weight with the least assistance.</li>
+</ul>
+<p class="muted">Full support → partial support → spontaneous breathing: that spectrum is also the <b>weaning ladder</b>.</p></div>
+<h3>The modes at a glance</h3>
+<div class="tw"><table>
+<tr><th>Mode</th><th>What it does</th><th>Key feature</th><th>Waveform sketch (pressure–time)</th></tr>
+<tr><td><b>A/C (VC)</b><br>Assist-Control, Volume Control</td><td>Preset tidal volume with every mandatory or patient-triggered breath.</td><td>Set <b>VOLUME</b> → pressure varies.</td><td><svg class="dia" style="width:120px" viewBox="0 0 120 44" role="img" aria-label="Square pressure curves"><path d="M2 36 H18 V10 H42 V36 H62 V10 H86 V36 H118" fill="none" stroke="#38bdf8" stroke-width="2.5"/></svg></td></tr>
+<tr><td><b>A/C (PC)</b><br>Pressure Control</td><td>Preset inspiratory pressure held for a set time.</td><td>Set <b>PRESSURE</b> → volume varies.</td><td><svg class="dia" style="width:120px" viewBox="0 0 120 44" role="img" aria-label="Rounded-top pressure curves"><path d="M2 36 C14 36 16 12 28 12 H40 C50 12 52 36 62 36 C74 36 76 12 88 12 H100 C110 12 112 36 118 36" fill="none" stroke="#a78bfa" stroke-width="2.5"/></svg></td></tr>
+<tr><td><b>SIMV</b><br>Synchronized Intermittent Mandatory Ventilation</td><td>Preset mandatory breaths, with spontaneous breaths allowed between them.</td><td>Mandatory rate <b>+</b> spontaneous breaths.</td><td><svg class="dia" style="width:120px" viewBox="0 0 120 44" role="img" aria-label="Large mandatory breaths with small spontaneous wiggles between"><path d="M2 36 H10 V10 H30 V36 H40 q4-8 8 0 q4-8 8 0 H66 V10 H86 V36 H96 q4-8 8 0 q4-8 8 0" fill="none" stroke="#34d399" stroke-width="2.5"/></svg></td></tr>
+<tr><td><b>PSV</b><br>Pressure Support Ventilation</td><td>Patient initiates every breath; the ventilator adds pressure support.</td><td><b>No mandatory breaths</b> — an assisted mode.</td><td><svg class="dia" style="width:120px" viewBox="0 0 120 44" role="img" aria-label="Smooth rounded humps"><path d="M2 36 Q16 8 30 36 Q44 8 58 36 Q72 8 86 36 Q100 8 114 36" fill="none" stroke="#fbbf24" stroke-width="2.5"/></svg></td></tr>
+<tr><td><b>CPAP</b><br>Continuous Positive Airway Pressure</td><td>Patient breathes spontaneously on continuous airway pressure.</td><td>No mandatory breaths, <b>no inspiratory support</b>.</td><td><svg class="dia" style="width:120px" viewBox="0 0 120 44" role="img" aria-label="Small wiggles on a raised baseline"><path d="M2 24 q6-7 12 0 q6 7 12 0 q6-7 12 0 q6 7 12 0 q6-7 12 0 q6 7 12 0 q6-7 12 0 q6 7 12 0 q6-7 12 0" fill="none" stroke="#f472b6" stroke-width="2.5"/></svg></td></tr>
+<tr><td><b>PRVC</b><br>Pressure-Regulated Volume Control</td><td>Auto-adjusts inspiratory pressure to hit a target tidal volume.</td><td>Target <b>VOLUME</b> at the lowest possible pressure.</td><td><svg class="dia" style="width:120px" viewBox="0 0 120 44" role="img" aria-label="Pressure breaths of varying height"><path d="M2 36 V14 H24 V36 H36 V10 H58 V36 H70 V18 H92 V36 H118" fill="none" stroke="#fb923c" stroke-width="2.5"/></svg></td></tr>
+</table></div>
+<h3>One-line discriminators &amp; classic traps</h3>
+<div class="grid g2">
+<div class="card"><h4 style="margin-top:0">Who guarantees what?</h4><ul class="ste">
+<li><b>A/C:</b> every triggered breath gets the full set volume or pressure — if the patient triggers fast, minute ventilation climbs and respiratory alkalosis can follow.</li>
+<li><b>SIMV:</b> spontaneous breaths between mandatory breaths are <b>unsupported</b> unless pressure support is added.</li>
+<li><b>PSV / CPAP:</b> <b>no backup rate</b> — apnea means no breaths, so apnea-backup settings matter.</li>
+<li><b>PRVC:</b> pressure adapts to defend the volume target — watch the pressure it needs, not just the volume it delivers.</li></ul></div>
+<div class="card"><h4 style="margin-top:0">Set volume vs set pressure — what to watch</h4><ul class="ste">
+<li>Set <b>volume</b> (VC): watch <b>pressure</b>. A rising pressure alarm points to a compliance or resistance problem.</li>
+<li>Set <b>pressure</b> (PC/PSV): watch <b>volume</b>. Falling tidal volumes are the same compliance/resistance problem, seen from the other side.</li>
+<li>Either way: the variable you did <i>not</i> set is the one that tells the story.</li></ul></div>
+</div>
+<div class="unitbox lens" data-unit="cvicu"><div class="unitlabel">CVICU lens · post-op cardiac surgery weaning</div>
+<div class="chain ox"><span>A/C or SIMV + PS</span><span>→</span><span>PSV trial</span><span>→</span><span>CPAP / extubation</span></div>
+<p>A pressure-support trial hands the work back to the patient while the spotter still helps — a safe test of readiness before the tube comes out. During spontaneous breathing trials, watch <b>work of breathing</b> (rate, accessory muscles, comfort) and <b>hemodynamics</b> (blood pressure, rhythm, filling pressures per orders): dropping positive pressure changes venous return and afterload, and a struggling trial is information, not failure. Follow the unit weaning protocol and provider orders.</p></div>
+<div class="card gem"><div class="gl">💎 Gems</div><ul class="ste">
+<li>Modes answer one question: <b>who does the work?</b></li>
+<li>The variable you didn't set is the one to watch.</li>
+<li>No backup rate means no safety net — know your apnea settings on PSV/CPAP.</li></ul></div>
+<div class="card gem"><div class="gl">▶ Watch · Life-in-ICU</div>
+<p class="muted" style="margin:0 0 10px">Life-in-ICU (Dr. Archana Sinha), “Ventilator modes made easy.” Chart credit: @LifePulseMedicalAcademy. Teaching text above is written in our own words.</p>
+<a class="btn primary" href="https://facebook.com/reel/1636503581225320/" target="_blank" rel="noopener">▶ Watch the reel</a></div>
+</section>
+
+<!-- ============ 13 GEMS ============ -->
+<section class="panel" id="gems" data-title="Clinical Gems" data-n="13">
   <h2>Clinical gems &amp; mantras</h2>
   <div class="modes"><span class="tag ste">STE80</span></div>
   <div class="grid g2" id="gemGrid"></div>
 </section>
 
 <!-- ============ 13 QUIZ ============ -->
-<section class="panel" id="quiz" data-title="Quiz" data-n="13">
+<section class="panel" id="quiz" data-title="Quiz" data-n="14">
   <h2>Knowledge check</h2>
   <div class="modes"><span class="tag int">Interactive</span></div>
   <p class="muted">Questions follow the Unit Lens. Choose "All units" to see every question. Tap an answer to see the rationale.</p>
@@ -830,7 +879,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;paddin
 </section>
 
 <!-- ============ 14 QUICK CARD ============ -->
-<section class="panel" id="card" data-title="Quick Card" data-n="14">
+<section class="panel" id="card" data-title="Quick Card" data-n="15">
   <h2>Quick card</h2>
   <div class="noprint" style="margin-bottom:8px"><button class="btn primary" onclick="window.print()">⎙ Print this card</button></div>
   <div class="grid g2">
@@ -883,7 +932,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;paddin
 </section>
 
 </main>
-<footer>The Breath Room · Bedside Teaching Series · Educational use only — verify local policy and provider orders.</footer>
+<footer>The Vent Room · Bedside Teaching Series · Educational use only — verify local policy and provider orders.</footer>
 
 <script>
 (function(){

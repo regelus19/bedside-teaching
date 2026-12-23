@@ -5,7 +5,7 @@ Each tool is a self-contained single-file HTML app served via GitHub Pages.
 
 - `index.html` — series hub
 - `drip-room/` — The Drip Room · ICU Infusion Preceptor
-- `breath-room/` — The Breath Room · ICU Ventilator Management
+- `breath-room/` — The Vent Room · ICU Ventilator Management
 
 - `watch-and-learn.html` — CCRN Watch & Learn · Facebook/Instagram reels
 - `watch-and-learn-youtube.html` — CCRN Watch & Learn · YouTube (49 curated video links)
