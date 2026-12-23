@@ -21,7 +21,18 @@
     @media(max-width:900px){.hero-grid,.grid2,.grid3{grid-template-columns:1fr}.cascade{grid-template-columns:repeat(2,1fr)}.stage:nth-child(2n):after{display:none}}@media(max-width:540px){.wrap{padding-inline:14px}.cascade{grid-template-columns:1fr}.stage{min-height:0}.stage:after{display:none}.signal{grid-template-columns:1fr;gap:2px}h1{font-size:2.25rem}}
     @media print{.tabs,.crumbs,.status{display:none}.panel{display:block!important;break-before:page}.card{box-shadow:none;break-inside:avoid}.wrap{max-width:none}.cascade{grid-template-columns:repeat(3,1fr)}}
   </style>
-</head>
+<style>/* Light theme (site-wide) */
+:root{color-scheme:light!important;--bg:#f7f5f0!important;--bg2:#eef2f5!important;--bg3:#e8eef3!important;--background:#f7f5f0!important;--panel:#ffffff!important;--panel2:#eef2f5!important;--panel-2:#eef2f5!important;--card:#ffffff!important;--surface:#ffffff!important;--ink:#17202a!important;--ink2:#344454!important;--text:#17202a!important;--fg:#17202a!important;--mut:#52616e!important;--muted:#52616e!important;--sub:#52616e!important;--line:#d7dee5!important;--border:#d7dee5!important}
+html,body{background:#f7f5f0!important;background-color:#f7f5f0!important;color:#17202a!important}
+header,footer,nav,section,article,aside,details,.card,.panel,.box,.tile,.module,.controls,.coverage,.gap,.gem,.pearl,.unitbox,.chain,.qopt,.opt,.stat,.kpi,.callout,.alert,.note-box,table,pre,code,input,select,textarea{background-color:#ffffff!important;color:#17202a!important;border-color:#d7dee5!important}
+th{background-color:#e8eef3!important;color:#17202a!important}td{color:#17202a!important}tr:nth-child(even) td{background-color:#f2f5f7!important}
+h1,h2,h3,h4,h5,h6,p,li,div,span,label,small,strong,em{color:#17202a}
+a{color:#0b5cad!important}button,.btn,input[type=button],input[type=submit]{background-color:#e8eef3!important;color:#17202a!important;border:1px solid #b9c6d2!important}
+.muted,.mut,.sub,.note,.creator,.hook,.lede,.eyebrow,.kicker,.gl,.unitlabel,figcaption,small{color:#52616e!important}
+.tag,.badge,.chip,.pill,.domain-tag{background-color:#e6eef7!important;color:#24425e!important;border-color:#c3d2e2!important}
+.correct,.right{background-color:#dff3e4!important;color:#14532d!important}.wrong,.incorrect{background-color:#fbe3e3!important;color:#7f1d1d!important}
+svg{filter:brightness(.72) saturate(1.25)}svg text{fill:#17202a!important}
+</style></head>
 <body>
   <header class="wrap">
     <div class="crumbs"><a class="back" href="../../hemodynamics/">← CVICU Hemodynamics</a><span class="status">Pilot teaching module</span></div>
