@@ -705,6 +705,10 @@ Q.forEach((q,i)=>{
   "use strict";
   const style = document.createElement("style");
   style.id = "bedside-light-palette";
+  // Disable CSS transitions ONLY during the synchronous measurement and
+  // palette application. Otherwise a 200 ms button transition can expose
+  // an intermediate dark color, causing an incorrect contrast calculation.
+  style.textContent = "html[data-bt-light-measuring],html[data-bt-light-measuring] :not(svg):not(svg *):not(canvas){transition:none!important}";
   document.head.appendChild(style);
   const attrs = ["bg", "image", "ink", "border-top", "border-right", "border-bottom", "border-left"];
   const attr = key => "data-bt-light-" + key;
@@ -733,14 +737,14 @@ Q.forEach((q,i)=>{
     return mix(c,white,saturation<20 ? .97 : saturation<65 ? .93 : .86);
   }
   function readable(c,bg) {
-    if(!c || contrast(composite(c,bg),bg)>=4.55) return null;
+    if(!c || contrast(composite(c,bg),bg)>=5.5) return null;
     const target = luminance(bg) > .35 ? ink : white;
     const saturation = Math.max(...c.slice(0,3)) - Math.min(...c.slice(0,3));
     // A pale neutral label on a formerly dark card becomes legible navy.
     if(saturation < 30 && luminance(bg) > .35 && luminance(c) > .28) return ink;
     for(let i=1;i<=20;i++) {
       const candidate=mix(c,target,i/20);
-      if(contrast(candidate,bg)>=4.55) return candidate;
+      if(contrast(candidate,bg)>=5.5) return candidate;
     }
     return contrast(black,bg)>contrast(white,bg)?black:white;
   }
@@ -768,6 +772,8 @@ Q.forEach((q,i)=>{
     scheduled=false;
     lastRun=performance.now();
     if(!style.sheet || !document.body) return;
+    document.documentElement.setAttribute("data-bt-light-measuring","");
+    try {
     // Reset our previous presentation overrides before reading author styles,
     // so selected/correct/incorrect state changes never reuse stale colors.
     for(const el of marked) for(const key of attrs) el.removeAttribute(attr(key));
@@ -817,6 +823,11 @@ Q.forEach((q,i)=>{
       if(adjusted) foregrounds.push([el,"ink","color",rgb(adjusted)]);
     }
     for(const row of foregrounds){assign(...row);marked.push(row[0]);}
+    // Flush the final palette before allowing transitions again.
+    void document.body.offsetWidth;
+    } finally {
+      document.documentElement.removeAttribute("data-bt-light-measuring");
+    }
   }
   function schedule(){
     if(scheduled)return;
