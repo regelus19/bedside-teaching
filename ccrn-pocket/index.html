@@ -174,7 +174,7 @@ function buildQ(){
     var q=QZ[i];
     html+='<div class="qcard" data-done="0"><div class="qstem"><span style="color:var(--dm);font-family:IBM Plex Mono,monospace;font-size:9px">Q'+(i+1)+'/'+QZ.length+'</span><br>'+q.q+'</div>';
     for(var j=0;j<q.o.length;j++){
-      html+='<button class="qopt" onclick="ansQ(this,'+i+','+j+'">'+String.fromCharCode(65+j)+'. '+q.o[j]+'</button>';
+      html+='<button class="qopt" onclick="ansQ(this,'+i+','+j+')">'+String.fromCharCode(65+j)+'. '+q.o[j]+'</button>';
     }
     html+='<div class="qexp" id="qe'+i+'"><b style="color:var(--ac);font-family:IBM Plex Mono,monospace;font-size:9px;display:block;margin-bottom:2px">Explanation</b>'+q.e+'</div></div>';
   }
