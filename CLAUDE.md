@@ -18,7 +18,7 @@ Audience: ICU / CVICU bedside nurses and orientees. Owner is not a developer —
 - Tabbed modules; include where relevant: clinical gems, unit-specific views (CVICU / MICU / Neuro ICU), quiz with rationales, printable quick card, sources tab.
 - Writing style: STE80 — short sentences, active voice, consistent terms, clear instructions. Pathophysiology as compressed arrow chains ("A → B → C").
 - Use diagrams, interactive calculators/simulators, or animations only when they make the content clearer.
-- Design: dark background; teal / oxblood / gold palette; Fraunces (headings), IBM Plex Sans (body), Space Mono (labels/data). Light-mode toggle and mobile-friendly layout.
+- Design: light theme across all reading surfaces, navigation, quizzes, answer states and explanations; teal / oxblood / gold clinical palette; Fraunces (headings), IBM Plex Sans (body), Space Mono (labels/data). Preserve intentionally dark monitor/plotting surfaces and clinical color cues. Prioritize 4.5:1 text contrast, including dynamically rendered content, regardless of device dark-mode preference. Keep the mobile-friendly layout and each module self-contained.
 - Quiz answers must be spread across A–D, not clustered in one letter.
 
 ## Clinical accuracy rules
